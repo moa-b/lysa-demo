@@ -9,739 +9,336 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1D9E75;--green-l:#E1F5EE;--green-d:#0F6E56;
+  --purple:#534AB7;--purple-l:#EEEDFE;
+  --amber:#BA7517;--amber-l:#FAEEDA;
+  --red:#A32D2D;--red-l:#FCEBEB;
+  --blue:#185FA5;--blue-l:#E6F1FB;
+  --bg:#F5F4F0;--bgc:#FFFFFF;--bgs:#EEECE7;
+  --bgcol:rgba(29,158,117,.042);--bgcolh:rgba(29,158,117,.09);
+  --t1:#181816;--t2:#6A6A64;--t3:#9C9C96;
+  --b:rgba(0,0,0,.08);--b2:rgba(0,0,0,.15);
+  --r-sm:6px;--r-md:10px;--r-lg:16px;
+  --fd:'Instrument Serif',serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+  --lw:172px
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
 
-:root {
-  --green:       #1D9E75;
-  --green-light: #E1F5EE;
-  --green-mid:   #5DCAA5;
-  --green-dark:  #0F6E56;
-  --purple:      #534AB7;
-  --blue:        #185FA5;
-  --amber:       #BA7517;
-  --red:         #A32D2D;
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(245,244,240,.95);backdrop-filter:blur(14px);border-bottom:.5px solid var(--b2);height:54px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{font-family:var(--fd);font-size:19px;letter-spacing:-.02em}
+.ntag{font-family:var(--fm);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-left:9px}
+.nr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clbl{font-family:var(--fm);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em}
+select{font-family:var(--fb);font-size:11px;padding:4px 10px;border-radius:20px;border:.5px solid var(--b2);background:var(--bgc);color:var(--t2);cursor:pointer;outline:none}
+.pills{display:flex;gap:3px;flex-wrap:wrap}
+.pb{font-family:var(--fb);font-size:11px;padding:4px 10px;border-radius:20px;border:.5px solid var(--b2);background:var(--bgc);color:var(--t2);cursor:pointer;transition:all .13s}
+.pb:hover{background:var(--bgs)}
+.pb.on{background:var(--t1);color:var(--bgc);border-color:var(--t1)}
 
-  --bg:          #F7F6F2;
-  --bg-card:     #FFFFFF;
-  --bg-surface:  #F0EEE8;
-  --text-primary:   #1A1A18;
-  --text-secondary: #6B6B65;
-  --text-tertiary:  #9E9E97;
-  --border:      rgba(0,0,0,0.09);
-  --border-hover: rgba(0,0,0,0.18);
+/* insights button */
+.ins-btn{font-family:var(--fb);font-size:11px;font-weight:500;padding:5px 13px;border-radius:20px;border:.5px solid var(--purple);background:var(--purple-l);color:var(--purple);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .13s}
+.ins-btn:hover{background:var(--purple);color:#fff}
+.ins-btn i{font-size:13px}
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+/* HERO */
+.hero{padding:34px 28px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.eyebrow{font-family:var(--fm);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--green)}
+.hero h1{font-family:var(--fd);font-size:33px;font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.hero h1 em{color:var(--green);font-style:italic}
+.hero p{font-size:13px;color:var(--t2);margin-top:7px;max-width:450px;line-height:1.6}
+.hstats{display:flex;gap:20px;flex-wrap:wrap}
+.hsv{font-family:var(--fd);font-size:24px;letter-spacing:-.02em;line-height:1}
+.hsl{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
 
-  --font-display: 'Instrument Serif', serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace;
+/* GAP CHART */
+.gap-card{margin:0 28px 20px;background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-lg);overflow:hidden}
+.gap-header{padding:16px 20px 12px;border-bottom:.5px solid var(--b);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gap-h-l h2{font-family:var(--fd);font-size:20px;font-weight:400;letter-spacing:-.01em;line-height:1.2}
+.gap-h-l p{font-size:11px;color:var(--t2);margin-top:4px;max-width:500px;line-height:1.5}
+.gap-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+.gl{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--t2)}
+.gl-line{width:22px;height:2px;border-radius:1px}
+.gap-body{display:grid;grid-template-columns:1fr 270px}
+.gap-chart-wrap{padding:20px 20px 4px;border-right:.5px solid var(--b)}
+.gap-chart-area{position:relative;height:210px}
+.gap-chart-area canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.gap-ph-row{display:grid;grid-template-columns:repeat(6,1fr);padding:4px 0 14px}
+.gap-ph{text-align:center;font-size:10px;font-weight:500;color:var(--t2);padding:5px 2px;border-radius:4px;cursor:pointer;transition:background .12s}
+.gap-ph:hover{background:var(--bgs)}
+.gap-ph.on{background:var(--bgcolh);color:var(--green-d)}
+.gap-ph-num{font-family:var(--fm);font-size:8.5px;color:var(--t3);display:block;letter-spacing:.05em}
+.tp-mk{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:6;transition:transform .13s}
+.tp-mk:hover,.tp-mk.sel{transform:translate(-50%,-50%) scale(1.35)}
+.tp-mk-dot{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--bgc)}
+.gap-tt{position:absolute;background:var(--t1);color:#fff;border-radius:var(--r-md);padding:10px 13px;font-size:11px;max-width:210px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:60;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.gap-tt.vis{opacity:1}
+.gap-tt strong{font-weight:500;font-size:12px;display:block;margin-bottom:4px}
+.gap-tt-chip{font-family:var(--fm);font-size:9.5px;margin-top:5px;padding:3px 7px;border-radius:3px;display:inline-block}
+.chip-neg{background:rgba(163,45,45,.4)}.chip-pos{background:rgba(29,158,117,.4)}
+/* opp panel */
+.opp-panel{display:flex;flex-direction:column;overflow-y:auto;max-height:360px}
+.opp-ph{padding:12px 14px 9px;border-bottom:.5px solid var(--b);font-size:11px;font-weight:500;color:var(--t1);position:sticky;top:0;background:var(--bgc);z-index:1;display:flex;flex-direction:column;gap:2px}
+.opp-ph-sub{font-size:9px;color:var(--t3);font-family:var(--fm);font-weight:400}
+.opp-list{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.opp-item{border:.5px solid var(--b2);border-radius:var(--r-md);padding:9px 10px;cursor:pointer;transition:all .13s}
+.opp-item:hover{border-color:var(--t2)}
+.opp-item.sel{background:var(--green-l);border-color:var(--green)}
+.opp-item.crit{border-left:3px solid var(--red)}.opp-item.quick{border-left:3px solid var(--green)}.opp-item.watch{border-left:3px solid var(--amber)}
+.opp-tag{font-family:var(--fm);font-size:8px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.tag-crit{color:var(--red)}.tag-quick{color:var(--green)}.tag-watch{color:var(--amber)}
+.opp-name{font-size:11px;font-weight:500;color:var(--t1);line-height:1.3}
+.opp-sub{font-size:9px;color:var(--t3);margin-top:1px;font-family:var(--fm)}
+.opp-bars{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.obar{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--t2)}
+.obar-lbl{width:42px;flex-shrink:0}
+.obar-track{flex:1;height:4px;background:var(--bgs);border-radius:2px;overflow:hidden}
+.obar-fill{height:100%;border-radius:2px}
+.obar-val{font-family:var(--fm);font-size:9px;color:var(--t1);width:20px;text-align:right}
+.opp-desc{font-size:9.5px;color:var(--t2);line-height:1.5;margin-top:7px;padding-top:7px;border-top:.5px solid var(--b);display:none}
+.opp-item.sel .opp-desc{display:block}
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
-}
+/* JOURNEY CARD */
+.journey{margin:0 28px 40px;background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-lg);overflow:hidden}
+.jtbar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px 11px;gap:12px;flex-wrap:wrap;border-bottom:.5px solid var(--b)}
+.jtbar-l{display:flex;flex-direction:column;gap:2px}
+.jt-title{font-size:12px;font-weight:500;color:var(--t1)}
+.jt-sub{font-size:10px;color:var(--t3);font-family:var(--fm)}
 
-html { scroll-behavior: smooth; }
+/* SHARED GRID */
+.cg{display:grid;grid-template-columns:var(--lw) repeat(6,1fr)}
 
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text-primary);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
+/* PHASE HEADER */
+.ph-bar{border-bottom:.5px solid var(--b)}
+.ph-spacer{}
+.ph-cell{padding:10px 11px 8px;border-left:.5px solid var(--b);cursor:pointer;transition:background .12s;position:relative}
+.ph-cell:hover{background:var(--bgs)}
+.ph-cell.on{background:var(--bgcolh)}
+.ph-cell.on::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--green)}
+.ph-num{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:.05em}
+.ph-name{font-size:11px;font-weight:500;color:var(--t1);margin-top:2px}
+.ph-sub{font-size:10px;color:var(--t2);margin-top:1px}
 
-/* ── NAV ── */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(247,246,242,0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 0.5px solid var(--border);
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-}
+/* CURVE */
+.ec-strip{border-bottom:.5px solid var(--b)}
+.ec-lbl{padding:10px 10px 10px 16px;border-right:.5px solid var(--b);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.ec-lbl-t{font-size:10px;font-weight:500;color:var(--t1)}
+.ec-lbl-s{font-size:9px;color:var(--t3);font-family:var(--fm)}
+.ec-area{grid-column:2/8;position:relative;height:148px}
+.ec-area canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.ec-vline{position:absolute;top:0;bottom:0;width:1px;background:var(--green);opacity:0;transition:opacity .18s,left .18s;pointer-events:none;z-index:3}
+.ec-vline.vis{opacity:.3}
+.mot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--purple);border:2px solid var(--bgc);transform:translate(-50%,-50%);cursor:pointer;transition:transform .13s;z-index:4}
+.mot:hover{transform:translate(-50%,-50%) scale(1.75)}
 
-.nav-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-.nav-wordmark {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-}
-.nav-tag {
-  font-size: 11px;
-  font-family: var(--font-mono);
-  color: var(--text-tertiary);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+/* EMOTION CARDS */
+.ec-cards{border-bottom:.5px solid var(--b)}
+.ec-spc{border-right:.5px solid var(--b)}
+.ec-card{border-left:.5px solid var(--b);padding:8px 10px;cursor:pointer;transition:background .12s;min-height:80px;display:flex;flex-direction:column;gap:4px}
+.ec-card:hover{background:var(--bgs)}
+.ec-card.on{background:var(--bgcol)}
+.ec-emo{font-size:10px;font-weight:500;color:var(--t1);display:flex;align-items:center;gap:4px;line-height:1.3}
+.epip{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ec-q{font-size:9.5px;color:var(--t2);font-style:italic;line-height:1.45;border-left:1.5px solid var(--b2);padding-left:5px;flex:1}
+.ec-mot-b{font-family:var(--fm);font-size:8.5px;color:var(--purple);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:3px}
 
-.nav-pills {
-  display: flex;
-  gap: 4px;
-}
-.nav-pill {
-  font-size: 12px;
-  padding: 5px 14px;
-  border-radius: 20px;
-  border: 0.5px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-family: var(--font-body);
-  transition: all 0.15s;
-  text-decoration: none;
-}
-.nav-pill:hover {
-  background: var(--bg-surface);
-  color: var(--text-primary);
-}
-.nav-pill.active {
-  background: var(--text-primary);
-  color: var(--bg);
-}
+/* TOUCHPOINTS STRIP (expandable under emotion cards) */
+.tp-strip{border-bottom:.5px solid var(--b);background:var(--bg);display:none}
+.tp-strip.open{display:grid;grid-template-columns:var(--lw) repeat(6,1fr)}
+.tp-lbl{padding:8px 10px 8px 16px;border-right:.5px solid var(--b);display:flex;flex-direction:column;justify-content:center}
+.tp-lbl-t{font-size:9.5px;font-weight:500;color:var(--t2)}
+.tp-lbl-s{font-size:9px;color:var(--t3);font-family:var(--fm);margin-top:1px}
+.tp-col{border-left:.5px solid var(--b);padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.tp-col.con{background:var(--bgcol)}
+.tp-item{background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-sm);padding:6px 8px;cursor:default;transition:border-color .12s}
+.tp-item:hover{border-color:var(--green)}
+.tp-name{font-size:10px;font-weight:500;color:var(--t1);line-height:1.3}
+.tp-metrics{display:flex;gap:8px;margin-top:3px;align-items:center;flex-wrap:wrap}
+.tp-m{font-family:var(--fm);font-size:9px;color:var(--t2)}
+.tp-toggle-row{border-bottom:.5px solid var(--b);padding:4px 16px;display:flex;align-items:center;gap:6px;cursor:pointer;background:var(--bg)}
+.tp-toggle-row:hover{background:var(--bgs)}
+.tp-toggle-lbl{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;flex:1}
+.tp-toggle-icon{font-size:11px;color:var(--t3);transition:transform .2s}
+.tp-toggle-icon.open{transform:rotate(180deg)}
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.nav-seg-label {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.nav-seg-select {
-  font-family: var(--font-body);
-  font-size: 12px;
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  border: 0.5px solid var(--border-hover);
-  background: var(--bg-card);
-  color: var(--text-primary);
-  cursor: pointer;
-  outline: none;
-}
+/* GROUP + MATRIX */
+.grp-hdr{border-bottom:.5px solid var(--b);padding:7px 16px 5px;font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;transition:background .12s}
+.grp-hdr:hover{background:var(--bgs)}
+.grp-line{flex:1;height:.5px;background:var(--b)}
+.grp-toggle{font-size:10px;transition:transform .18s;display:inline-block}
+.grp-toggle.closed{transform:rotate(-90deg)}
+.grp-count{font-size:9px;padding:1px 5px;background:var(--bgs);border-radius:3px;color:var(--t3)}
+.mrow{border-bottom:.5px solid var(--b)}
+.mrow:last-child{border-bottom:none}
+.mrow.hide{display:none!important}
+.mlbl{padding:8px 10px 8px 16px;border-right:.5px solid var(--b);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mln{font-size:11px;font-weight:500;color:var(--t1);line-height:1.3}
+.mls{font-size:9px;color:var(--t3);font-family:var(--fm);display:flex;align-items:center;gap:3px;margin-top:1px}
+.tpip{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.tq{background:var(--green)}.tql{background:var(--purple)}.tb{background:var(--amber)}
+.mcell{border-left:.5px solid var(--b);padding:7px 10px;cursor:pointer;transition:background .11s;display:flex;flex-direction:column;justify-content:space-between;min-height:60px}
+.mcell:hover{background:var(--bgs)}
+.mcell.con{background:var(--bgcol)}
+.mcell.empty{cursor:default;background:transparent!important}
+.cv{font-family:var(--fm);font-size:15px;font-weight:500;color:var(--t1);line-height:1}
+.cl{font-size:9.5px;color:var(--t2);margin-top:3px;line-height:1.3}
+.ctr{font-family:var(--fm);font-size:9.5px;margin-top:4px}
+.cup{color:var(--green)}.cdn{color:var(--red)}.cfl{color:var(--t3)}
+.cq{font-size:9.5px;color:var(--t2);font-style:italic;line-height:1.45;border-left:1.5px solid var(--b2);padding-left:5px}
+.ch{font-size:10px;font-weight:500;color:var(--t1);line-height:1.3;margin-bottom:3px}
+.ctag{display:inline-block;font-family:var(--fm);font-size:8.5px;padding:2px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+.tnps{background:#EEEDFE;color:#3C3489}.tcsat{background:#E1F5EE;color:#085041}
+.tint{background:#FAEEDA;color:#633806}.tsrv{background:#E6F1FB;color:#0C447C}
+.tuse{background:#FAECE7;color:#712B13}.tapp{background:#EAF3DE;color:#27500A}
+.tbus{background:#f0eeff;color:#3C3489}
 
-/* ── HERO ── */
-.hero {
-  padding: 48px 32px 36px;
-  max-width: 900px;
-}
-.hero-eyebrow {
-  font-size: 11px;
-  font-family: var(--font-mono);
-  color: var(--green);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.hero-eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 1px;
-  background: var(--green);
-}
-.hero h1 {
-  font-family: var(--font-display);
-  font-size: 42px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-.hero h1 em {
-  color: var(--green);
-  font-style: italic;
-}
-.hero p {
-  font-size: 15px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  max-width: 560px;
-}
+/* NL SEARCH BAR */
+.nl-bar{margin:0 28px 20px;background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-lg);overflow:hidden}
+.nl-bar-inner{display:flex;align-items:center;gap:0;padding:0}
+.nl-prefix{padding:0 14px;font-family:var(--fm);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;border-right:.5px solid var(--b);height:50px;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.nl-prefix i{font-size:14px;color:var(--purple)}
+.nl-input{flex:1;border:none;outline:none;font-family:var(--fb);font-size:14px;color:var(--t1);background:transparent;padding:0 16px;height:50px;min-width:0}
+.nl-input::placeholder{color:var(--t3)}
+.nl-send{height:50px;padding:0 18px;border:none;border-left:.5px solid var(--b);background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:var(--fb);font-size:12px;font-weight:500;color:var(--purple);transition:background .12s;white-space:nowrap;flex-shrink:0}
+.nl-send:hover{background:var(--purple-l)}
+.nl-send i{font-size:15px}
+.nl-send:disabled{opacity:.4;cursor:default}
+.nl-examples{display:flex;gap:6px;padding:8px 16px;border-top:.5px solid var(--b);flex-wrap:wrap;background:var(--bg)}
+.nl-ex{font-size:10px;color:var(--t2);padding:3px 8px;border-radius:3px;border:.5px solid var(--b2);cursor:pointer;font-family:var(--fm);transition:all .12s;background:var(--bgc)}
+.nl-ex:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-l)}
+.nl-result{padding:20px 24px;border-top:.5px solid var(--b);display:none}
+.nl-result.vis{display:block}
+.nl-result-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px}
+.nl-result-q{font-size:11px;color:var(--t2);font-style:italic;font-family:var(--fm)}
+.nl-result-clear{font-size:10px;color:var(--t3);cursor:pointer;padding:2px 7px;border-radius:3px;border:.5px solid var(--b2);background:var(--bgs);font-family:var(--fb)}
+.nl-stats-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.nl-stat{background:var(--bgs);border-radius:var(--r-md);padding:10px 14px;min-width:100px}
+.nl-stat-v{font-family:var(--fd);font-size:22px;letter-spacing:-.01em;color:var(--t1);line-height:1}
+.nl-stat-l{font-size:10px;color:var(--t2);margin-top:3px;font-family:var(--fm)}
+.nl-analysis{font-size:13px;color:var(--t1);line-height:1.75;white-space:pre-wrap}
+.nl-analysis strong{font-weight:500}
+.nl-loading{display:flex;align-items:center;gap:10px;color:var(--t2);font-size:12px;padding:8px 0}
+@keyframes nlspin{to{transform:rotate(360deg)}}
+.nl-spinner{width:16px;height:16px;border:2px solid var(--b2);border-top-color:var(--purple);border-radius:50%;animation:nlspin .6s linear infinite;flex-shrink:0}
 
-.hero-stats {
-  display: flex;
-  gap: 32px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 0.5px solid var(--border);
-}
-.hero-stat-val {
-  font-family: var(--font-display);
-  font-size: 28px;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-.hero-stat-label {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  margin-top: 3px;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
+/* SENTIMENT PILL */
+.sent-pill{display:inline-flex;align-items:center;gap:3px;font-family:var(--fm);font-size:8.5px;padding:2px 6px;border-radius:3px;margin-top:4px}
+.sent-pos{background:#E1F5EE;color:#085041}
+.sent-neg{background:#FCEBEB;color:#7A1F1F}
+.sent-neutral{background:#EEECE7;color:var(--t2)}
+.li{display:flex;align-items:center;gap:4px;font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.03em}
+.lpip{width:6px;height:6px;border-radius:50%}
 
-/* ── SECTION ── */
-.section {
-  padding: 0 32px 48px;
-}
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.section-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-tertiary);
-  letter-spacing: 0.05em;
-}
-.section-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-}
-.section-line {
-  flex: 1;
-  height: 0.5px;
-  background: var(--border);
-}
+/* TOOLTIP */
+.tt{position:absolute;background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-md);padding:8px 12px;font-size:11px;max-width:210px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.1);line-height:1.5}
+.tt.vis{opacity:1}
+.tt strong{font-weight:500;font-size:12px;display:block;margin-bottom:2px;color:var(--t1)}
+.tt span{color:var(--t2)}
 
-/* ── CARD ── */
-.card {
-  background: var(--bg-card);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
+/* INSIGHTS PANEL */
+.ins-panel{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.32);align-items:flex-start;justify-content:flex-end}
+.ins-panel.open{display:flex}
+.ins-drawer{background:var(--bgc);width:520px;max-width:95vw;height:100vh;overflow-y:auto;border-left:.5px solid var(--b2);padding:0;display:flex;flex-direction:column}
+.ins-header{padding:20px 24px 16px;border-bottom:.5px solid var(--b);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bgc);z-index:2}
+.ins-h-l h2{font-family:var(--fd);font-size:22px;font-weight:400;letter-spacing:-.01em}
+.ins-h-l p{font-size:12px;color:var(--t2);margin-top:3px}
+.ins-close{width:30px;height:30px;border-radius:50%;background:var(--bgs);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:15px;flex-shrink:0}
+.ins-close:hover{background:var(--b2)}
+.ins-body{padding:20px 24px;display:flex;flex-direction:column;gap:20px;flex:1}
+.ins-loading{text-align:center;padding:40px 0;color:var(--t2);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:22px;height:22px;border:2px solid var(--b2);border-top-color:var(--purple);border-radius:50%;animation:spin .7s linear infinite}
 
-/* ── EMOTION CURVE ── */
-.ec-wrap {
-  padding: 24px 28px 20px;
-}
-.ec-topbar {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 24px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.ec-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
-.ec-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+/* insight cards */
+.ins-card{background:var(--bgc);border:.5px solid var(--b2);border-radius:var(--r-md);overflow:hidden}
+.ins-card-head{padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+.ins-prio{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:500;flex-shrink:0}
+.prio-1{background:var(--red-l);color:var(--red)}
+.prio-2{background:var(--amber-l);color:var(--amber)}
+.prio-3{background:var(--blue-l);color:var(--blue)}
+.ins-card-title{font-size:13px;font-weight:500;color:var(--t1);line-height:1.3}
+.ins-card-phase{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.ins-card-body{padding:0 14px 12px;font-size:12px;color:var(--t2);line-height:1.65;border-top:.5px solid var(--b)}
+.ins-card-body p{margin-top:10px}
+.ins-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-family:var(--fm);font-size:9px;padding:3px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.03em}
+.chip-effort-low{background:#EAF3DE;color:#27500A}
+.chip-effort-med{background:var(--amber-l);color:#633806}
+.chip-effort-high{background:var(--red-l);color:var(--red)}
+.chip-risk-low{background:var(--green-l);color:var(--green-d)}
+.chip-risk-high{background:var(--red-l);color:var(--red)}
+.chip-impact{background:var(--purple-l);color:var(--purple)}
+.ins-forecast{margin-top:10px;padding:10px 12px;background:var(--bgs);border-radius:var(--r-sm);font-size:11px}
+.ins-forecast-title{font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);margin-bottom:6px}
+.forecast-rows{display:flex;flex-direction:column;gap:4px}
+.frow{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.frow-lbl{color:var(--t2)}
+.frow-delta{font-family:var(--fm);font-weight:500;color:var(--green)}
+.frow-delta.neg{color:var(--red)}
+.ins-section-title{font-size:11px;font-weight:500;color:var(--t1);margin-bottom:-10px;padding-top:4px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.05em;color:var(--t3)}
 
-.seg-strip {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-.seg-btn {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 0.5px solid var(--border-hover);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-family: var(--font-body);
-  transition: all 0.13s;
-}
-.seg-btn:hover { background: var(--bg-surface); }
-.seg-btn.active {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  border-color: var(--text-primary);
-}
+/* OVERLAY */
+.ov-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:300;align-items:center;justify-content:center}
+.ov-bg.open{display:flex}
+.ov-card{background:var(--bgc);border-radius:var(--r-lg);padding:24px;max-width:390px;width:90%;box-shadow:0 8px 30px rgba(0,0,0,.12);position:relative}
+.ov-x{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--bgs);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:14px}
+.ov-x:hover{background:var(--b2)}
+.ov-title{font-size:14px;font-weight:500;margin-bottom:2px}
+.ov-phase{font-family:var(--fm);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+.ov-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--b);font-size:12px}
+.ov-row:last-of-type{border-bottom:none}
+.ov-lbl{color:var(--t2)}.ov-val{font-weight:500;font-family:var(--fm)}
+.ov-qt{font-size:11px;font-style:italic;color:var(--t2);line-height:1.55;border-left:2px solid var(--b2);padding-left:8px;margin-top:12px}
 
-.ec-chart-area {
-  position: relative;
-  height: 220px;
-  margin-bottom: 4px;
-}
-.ec-chart-area canvas { width: 100% !important; height: 100% !important; }
+footer{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:.5px solid var(--b)}
+.ft{font-family:var(--fm);font-size:10px;color:var(--t3)}
+.ftag{background:var(--bgs);border-radius:var(--r-sm);padding:3px 8px}
 
-.ec-mot-dot {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--purple);
-  border: 2px solid var(--bg-card);
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  transition: transform 0.15s;
-  z-index: 5;
-}
-.ec-mot-dot:hover { transform: translate(-50%, -50%) scale(1.6); }
+/* PERSONA FILTER BAR */
+.persona-bar{padding:8px 28px;background:var(--bg);border-bottom:.5px solid var(--b2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.persona-bar-lbl{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.persona-btn{display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:20px;border:.5px solid var(--b2);background:var(--bgc);cursor:pointer;transition:all .15s;font-family:var(--fb)}
+.persona-btn:hover{border-color:var(--t2)}
+.persona-btn.on{border-width:1.5px}
+.persona-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.persona-name{font-size:11px;font-weight:500}
+.persona-tag{font-family:var(--fm);font-size:9px;opacity:.7}
+.persona-none{font-size:11px;color:var(--t2);padding:5px 12px;border-radius:20px;border:.5px dashed var(--b2);cursor:pointer;font-family:var(--fb);background:transparent;transition:all .13s}
+.persona-none:hover,.persona-none.on{background:var(--bgs);border-style:solid}
 
-.ec-phases-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  margin: 4px 0 12px;
-}
-.ec-phase-tab {
-  text-align: center;
-  padding: 6px 4px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 0.12s;
-  border: 0.5px solid transparent;
-}
-.ec-phase-tab:hover { background: var(--bg-surface); }
-.ec-phase-tab.focused {
-  background: var(--bg-surface);
-  border-color: var(--border-hover);
-}
-.ec-phase-num {
-  font-size: 9px;
-  font-family: var(--font-mono);
-  color: var(--text-tertiary);
-  letter-spacing: 0.05em;
-  display: block;
-}
-.ec-phase-name {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-primary);
-  display: block;
-  margin-top: 1px;
-}
+/* PERSONA OVERLAY CARD in gap chart */
+.persona-curve-label{position:absolute;font-family:var(--fm);font-size:9px;font-weight:500;pointer-events:none;z-index:7;white-space:nowrap;padding:2px 5px;border-radius:3px;color:#fff}
 
-.ec-cards-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-  margin-bottom: 16px;
-}
-.ec-card {
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 11px;
-  cursor: pointer;
-  transition: border-color 0.13s, background 0.13s;
-  background: var(--bg-card);
-}
-.ec-card:hover { border-color: var(--border-hover); }
-.ec-card.focused-card {
-  border-color: var(--green);
-  background: var(--green-light);
-}
-.ec-emotion-label {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  line-height: 1.3;
-  margin-bottom: 5px;
-}
-.emotion-pip {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.ec-quote {
-  font-size: 10px;
-  color: var(--text-secondary);
-  font-style: italic;
-  line-height: 1.45;
-  border-left: 1.5px solid var(--border-hover);
-  padding-left: 6px;
-  margin-bottom: 6px;
-}
-.ec-m-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: var(--text-tertiary);
-  padding: 2px 0;
-}
-.ec-m-val {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-.ec-mot-label {
-  font-size: 9px;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--purple);
-  margin-top: 5px;
-}
+/* Active persona indicator strip */
+.persona-active-strip{display:none;padding:6px 20px;align-items:center;gap:8px;background:var(--bgs);border-bottom:.5px solid var(--b)}
+.persona-active-strip.vis{display:flex}
+.pas-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pas-name{font-size:11px;font-weight:500;color:var(--t1)}
+.pas-desc{font-size:10px;color:var(--t2);flex:1}
+.pas-tags{display:flex;gap:5px;flex-wrap:wrap}
+.pas-tag{font-family:var(--fm);font-size:9px;padding:2px 6px;border-radius:3px;background:var(--bgc);border:.5px solid var(--b2);color:var(--t2)}
+.pas-clear{font-size:10px;color:var(--t3);cursor:pointer;padding:3px 8px;border-radius:10px;border:.5px solid var(--b2);background:var(--bgc);font-family:var(--fb)}
+.pas-clear:hover{color:var(--t1)}
 
-.ec-legend {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding-top: 10px;
-  border-top: 0.5px solid var(--border);
-}
-.leg-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10px;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.leg-pip {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.ec-tooltip-box {
-  position: absolute;
-  background: var(--bg-card);
-  border: 0.5px solid var(--border-hover);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-  font-size: 11px;
-  max-width: 180px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.12s;
-  z-index: 20;
-  box-shadow: var(--shadow-md);
-  line-height: 1.5;
-}
-.ec-tooltip-box.vis { opacity: 1; }
-.ec-tooltip-box strong {
-  font-weight: 500;
-  font-size: 12px;
-  display: block;
-  margin-bottom: 2px;
-  color: var(--text-primary);
-}
-.ec-tooltip-box span { color: var(--text-secondary); }
-
-/* ── MATRIX ── */
-.mx-wrap { padding: 0; overflow-x: auto; }
-
-.mx-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 24px 14px;
-  flex-wrap: wrap;
-  gap: 10px;
-  border-bottom: 0.5px solid var(--border);
-}
-.mx-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
-
-.role-pills { display: flex; gap: 4px; flex-wrap: wrap; }
-.role-pill {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 0.5px solid var(--border-hover);
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-family: var(--font-body);
-  transition: all 0.13s;
-}
-.role-pill.active {
-  background: var(--text-primary);
-  color: var(--bg-card);
-  border-color: var(--text-primary);
-}
-
-.mx-phase-header {
-  display: grid;
-  grid-template-columns: 170px repeat(6, 1fr);
-  gap: 0;
-  padding: 0 24px;
-  border-bottom: 0.5px solid var(--border);
-}
-.mx-ph-spacer { padding: 14px 0; }
-.mx-ph {
-  padding: 12px 10px;
-  border-left: 0.5px solid var(--border);
-  cursor: pointer;
-  transition: background 0.12s;
-}
-.mx-ph:hover { background: var(--bg-surface); }
-.mx-ph.active-col { background: var(--bg-surface); }
-.mx-ph-num {
-  font-size: 9px;
-  font-family: var(--font-mono);
-  color: var(--text-tertiary);
-  letter-spacing: 0.05em;
-  margin-bottom: 3px;
-}
-.mx-ph-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
-.mx-ph-sub { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
-
-.mx-row-group { padding: 0 24px; }
-.mx-divider {
-  display: grid;
-  grid-template-columns: 170px 1fr;
-  align-items: center;
-  padding: 10px 0 4px;
-  gap: 10px;
-}
-.mx-div-label {
-  font-size: 9px;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  padding-right: 10px;
-  border-right: 0.5px solid var(--border);
-}
-.mx-div-line { height: 0.5px; background: var(--border); }
-
-.mx-row {
-  display: grid;
-  grid-template-columns: 170px repeat(6, 1fr);
-  border-bottom: 0.5px solid var(--border);
-  transition: background 0.1s;
-}
-.mx-row:last-child { border-bottom: none; }
-.mx-row.hidden { display: none; }
-.mx-row:hover { background: rgba(0,0,0,0.015); }
-
-.mx-row-label {
-  padding: 10px 12px 10px 0;
-  border-right: 0.5px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-}
-.mx-label-name {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-primary);
-  line-height: 1.3;
-}
-.mx-label-src {
-  font-size: 9px;
-  color: var(--text-tertiary);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-}
-.type-pip {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.pip-quant { background: var(--green); }
-.pip-qual  { background: var(--purple); }
-.pip-behavioral { background: var(--amber); }
-
-.mx-cell {
-  border-left: 0.5px solid var(--border);
-  padding: 8px 10px;
-  cursor: pointer;
-  transition: background 0.12s;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 68px;
-  position: relative;
-}
-.mx-cell:hover { background: var(--bg-surface); }
-.mx-cell.empty {
-  cursor: default;
-  background: transparent !important;
-}
-.mx-cell.col-focused { background: rgba(29,158,117,0.04); }
-
-.mx-val {
-  font-size: 17px;
-  font-weight: 500;
-  font-family: var(--font-mono);
-  color: var(--text-primary);
-  line-height: 1;
-}
-.mx-lbl {
-  font-size: 10px;
-  color: var(--text-secondary);
-  margin-top: 3px;
-  line-height: 1.3;
-}
-.mx-trend {
-  font-size: 10px;
-  font-family: var(--font-mono);
-  margin-top: 5px;
-}
-.tr-up   { color: var(--green); }
-.tr-down { color: var(--red); }
-.tr-flat { color: var(--text-tertiary); }
-.mx-quote {
-  font-size: 10px;
-  font-style: italic;
-  color: var(--text-secondary);
-  line-height: 1.45;
-  border-left: 1.5px solid var(--border-hover);
-  padding-left: 6px;
-  margin-top: 2px;
-}
-.mx-tag {
-  display: inline-block;
-  font-size: 9px;
-  font-family: var(--font-mono);
-  padding: 2px 5px;
-  border-radius: 3px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin-top: 4px;
-}
-.tag-nps      { background: #EEEDFE; color: #3C3489; }
-.tag-csat     { background: #E1F5EE; color: #085041; }
-.tag-interview{ background: #FAEEDA; color: #633806; }
-.tag-survey   { background: #E6F1FB; color: #0C447C; }
-.tag-usage    { background: #FAECE7; color: #712B13; }
-.tag-appstore { background: #EAF3DE; color: #27500A; }
-
-/* ── DETAIL OVERLAY ── */
-.overlay-bg {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.3);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-}
-.overlay-bg.open { display: flex; }
-.overlay-card {
-  background: var(--bg-card);
-  border-radius: var(--radius-xl);
-  padding: 28px;
-  max-width: 420px;
-  width: 90%;
-  box-shadow: var(--shadow-md);
-  position: relative;
-}
-.ov-close {
-  position: absolute;
-  top: 18px; right: 18px;
-  background: var(--bg-surface);
-  border: none;
-  border-radius: 50%;
-  width: 30px; height: 30px;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  color: var(--text-secondary);
-  font-size: 16px;
-  transition: background 0.12s;
-}
-.ov-close:hover { background: var(--border); }
-.ov-title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
-.ov-phase { font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.04em; }
-.ov-stat {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 0.5px solid var(--border);
-  font-size: 12px;
-}
-.ov-stat:last-child { border-bottom: none; }
-.ov-stat-lbl { color: var(--text-secondary); }
-.ov-stat-val { font-weight: 500; font-family: var(--font-mono); }
-.ov-quote-wrap { margin-top: 14px; }
-.ov-quote {
-  font-size: 11px;
-  font-style: italic;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  border-left: 2px solid var(--border-hover);
-  padding-left: 10px;
-}
-
-/* ── FOOTER ── */
-footer {
-  padding: 32px;
-  border-top: 0.5px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.foot-left {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  font-family: var(--font-mono);
-}
-.foot-right {
-  display: flex;
-  gap: 16px;
-}
-.foot-tag {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  background: var(--bg-surface);
-  border-radius: var(--radius-sm);
-  padding: 3px 8px;
-  font-family: var(--font-mono);
-}
-
-/* ── UTILITY ── */
-.mt-24 { margin-top: 24px; }
-.mx-auto { margin: 0 auto; }
-.page-wrap { max-width: 1200px; margin: 0 auto; }
-
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.fade-in { animation: fadeIn 0.4s ease both; }
-.fade-in-2 { animation: fadeIn 0.4s 0.1s ease both; }
-.fade-in-3 { animation: fadeIn 0.4s 0.2s ease both; }
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.fi{animation:fadeUp .38s ease both}.fi2{animation:fadeUp .38s .07s ease both}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-brand">
-    <span class="nav-wordmark">Lysa</span>
-    <span class="nav-tag">Customer Intelligence</span>
+  <div style="display:flex;align-items:baseline">
+    <span class="wm">Lysa</span>
+    <span class="ntag">Customer Intelligence</span>
   </div>
-  <div class="nav-pills">
-    <a href="#emotion" class="nav-pill active">Emotionskurva</a>
-    <a href="#matrix" class="nav-pill">Kundresematris</a>
-  </div>
-  <div class="nav-right">
-    <span class="nav-seg-label">Segment</span>
-    <select class="nav-seg-select" id="globalSeg" onchange="setGlobalSeg(this.value)">
+  <div class="nr">
+    <span class="clbl">Segment</span>
+    <select id="gSeg" onchange="setGlobalSeg(this.value)">
       <option value="alla">Alla kunder</option>
       <option value="bred">Bred portfölj</option>
       <option value="hallbar">Hållbar portfölj</option>
@@ -750,563 +347,1438 @@ footer {
       <option value="risk">Hög churn-risk</option>
       <option value="storportfolj">Portfölj &gt;250k SEK</option>
     </select>
+    <span class="clbl" style="margin-left:6px">Vy</span>
+    <div class="pills" id="rolePills">
+      <button class="pb on" onclick="setRole('all',this)">Alla</button>
+      <button class="pb" onclick="setRole('designer',this)">Designer</button>
+      <button class="pb" onclick="setRole('pm',this)">PM</button>
+      <button class="pb" onclick="setRole('cx',this)">CX</button>
+      <button class="pb" onclick="setRole('leadership',this)">Leadership</button>
+    </div>
+    <button class="ins-btn" onclick="openInsights()">
+      <i class="ti ti-bulb"></i> Insights
+    </button>
   </div>
 </nav>
 
-<div class="page-wrap">
+<!-- PERSONA FILTER BAR -->
+<div class="persona-bar">
+  <span class="persona-bar-lbl">Persona</span>
+  <button class="persona-none on" id="personaNoneBtn" onclick="setPersona(null,this)">Ingen persona</button>
+  <div class="pills" id="personaPills"></div>
+  <button class="persona-none" id="personaAllBtn" onclick="setPersonaAll(this)" style="margin-left:4px;border-color:var(--purple);color:var(--purple)">◈ Jämför alla</button>
+</div>
 
-<!-- HERO -->
-<div class="hero fade-in">
-  <div class="hero-eyebrow">Kundreseöversikt · Demo</div>
-  <h1>Kundens resa med <em>Lysa</em><br>— från tankesätt till exit</h1>
-  <p>Kvalitativa och kvantitativa signaler längs hela kundresan, integrerade i ett verktyg. Baserat på 1 500 kunder, 80 djupintervjuer och 151 000 datapunkter.</p>
-  <div class="hero-stats">
-    <div>
-      <div class="hero-stat-val">1 500</div>
-      <div class="hero-stat-label">Kunder</div>
+<!-- ACTIVE PERSONA STRIP (shown when a persona is selected) -->
+<div class="persona-active-strip" id="personaStrip">
+  <div class="pas-avatar" id="pasAvatar"></div>
+  <div>
+    <div class="pas-name" id="pasName"></div>
+    <div class="pas-desc" id="pasDesc"></div>
+  </div>
+  <div class="pas-tags" id="pasTags"></div>
+  <button class="pas-clear" onclick="setPersona(null,document.getElementById('personaNoneBtn'))">✕ Rensa</button>
+</div>
+
+<div class="hero fi">
+  <div>
+    <div class="eyebrow">Kundreseöversikt · Demo</div>
+    <h1>Kundens resa med <em>Lysa</em><br>— från tankesätt till exit</h1>
+    <p>Kvalitativa och kvantitativa signaler i ett sammanhängande instrument. Klicka en fas för att låsa fokus och expandera touchpoints.</p>
+  </div>
+  <div class="hstats">
+    <div><div class="hsv">1 500</div><div class="hsl">Kunder</div></div>
+    <div><div class="hsv">62</div><div class="hsl">NPS median</div></div>
+    <div><div class="hsv">87%</div><div class="hsl">12-mån retention</div></div>
+    <div><div class="hsv">80</div><div class="hsl">Djupintervjuer</div></div>
+    <div><div class="hsv">4.3</div><div class="hsl">App Store</div></div>
+  </div>
+</div>
+
+<!-- NL ANALYSIS BAR -->
+<div class="nl-bar fi2">
+  <div class="nl-bar-inner">
+    <div class="nl-prefix"><i class="ti ti-search"></i>Analysera</div>
+    <input class="nl-input" id="nlInput" type="text"
+      placeholder="T ex: Churnrisk för Kontrollisten under 2025, eller: Vilka onboarding-friktioner påverkar NPS mest?"
+      onkeydown="if(event.key==='Enter')runNL()">
+    <button class="nl-send" id="nlSendBtn" onclick="runNL()">
+      <i class="ti ti-arrow-right"></i> Analysera
+    </button>
+  </div>
+  <div class="nl-examples">
+    <span class="nl-ex" onclick="setNLQuery(this)">Churnrisk för Kontrollisten 2025</span>
+    <span class="nl-ex" onclick="setNLQuery(this)">Vilka faser har störst gap mellan förväntning och leverans?</span>
+    <span class="nl-ex" onclick="setNLQuery(this)">Jämför NPS och retention mellan Delegatorn och Den orolige</span>
+    <span class="nl-ex" onclick="setNLQuery(this)">Vad driver support-ärenden i onboarding-fasen?</span>
+    <span class="nl-ex" onclick="setNLQuery(this)">Topp 3 quick wins med låg effort för hållbart-segmentet</span>
+  </div>
+  <div class="nl-result" id="nlResult">
+    <div class="nl-result-hdr">
+      <div class="nl-result-q" id="nlResultQ"></div>
+      <button class="nl-result-clear" onclick="clearNL()">✕ Rensa</button>
     </div>
-    <div>
-      <div class="hero-stat-val">62</div>
-      <div class="hero-stat-label">NPS (median)</div>
+    <div class="nl-stats-row" id="nlStatsRow"></div>
+    <div class="nl-analysis" id="nlAnalysis"></div>
+  </div>
+</div>
+
+<!-- GAP ANALYSIS CARD -->
+<div class="gap-card fi2">
+  <div class="gap-header">
+    <div class="gap-h-l">
+      <h2>Gap — förväntning vs. upplevelse</h2>
+      <p>Vad kunden förväntar sig längs resan (streckad) mot vad Lysa faktiskt levererar (heldragen). Gapet mellan kurvorna visar var opportunities finns. Klicka en touchpoint för effort/reward-analys.</p>
     </div>
-    <div>
-      <div class="hero-stat-val">87%</div>
-      <div class="hero-stat-label">12-mån retention</div>
+    <div class="gap-legend">
+      <div class="gl"><span class="gl-line" style="background:var(--purple)"></span>Kundens förväntning</div>
+      <div class="gl"><span class="gl-line" style="border-top:2px dashed var(--green);width:22px;height:0"></span>Lysas leverans</div>
+      <div class="gl"><span style="width:11px;height:11px;border-radius:50%;background:var(--red);display:inline-block;border:2.5px solid var(--bgc);box-shadow:0 0 0 2px var(--red)"></span>Kritiskt gap</div>
+      <div class="gl"><span style="width:11px;height:11px;border-radius:50%;background:var(--green);display:inline-block;border:2.5px solid var(--bgc);box-shadow:0 0 0 2px var(--green)"></span>Quick win</div>
+      <div class="gl"><span style="width:11px;height:11px;border-radius:50%;background:var(--amber);display:inline-block;border:2.5px solid var(--bgc);box-shadow:0 0 0 2px var(--amber)"></span>Bevaka</div>
     </div>
-    <div>
-      <div class="hero-stat-val">80</div>
-      <div class="hero-stat-label">Djupintervjuer</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-chart-wrap">
+      <div class="gap-chart-area" id="gapArea">
+        <canvas id="gapCanvas"></canvas>
+        <div class="gap-tt" id="gapTt"></div>
+      </div>
+      <div class="gap-ph-row" id="gapPhRow">
+        <div class="gap-ph" onclick="focusGapPhase(0)"><span class="gap-ph-num">01</span>Sparbehov</div>
+        <div class="gap-ph" onclick="focusGapPhase(1)"><span class="gap-ph-num">02</span>Awareness</div>
+        <div class="gap-ph" onclick="focusGapPhase(2)"><span class="gap-ph-num">03</span>Onboarding</div>
+        <div class="gap-ph" onclick="focusGapPhase(3)"><span class="gap-ph-num">04</span>Aktivering</div>
+        <div class="gap-ph" onclick="focusGapPhase(4)"><span class="gap-ph-num">05</span>Engagemang</div>
+        <div class="gap-ph" onclick="focusGapPhase(5)"><span class="gap-ph-num">06</span>Churn</div>
+      </div>
     </div>
-    <div>
-      <div class="hero-stat-val">4.3</div>
-      <div class="hero-stat-label">App Store betyg</div>
+    <div class="opp-panel">
+      <div class="opp-ph">
+        Opportunities
+        <span class="opp-ph-sub">Rankade efter reward ÷ effort · klicka för detaljer</span>
+      </div>
+      <div class="opp-list" id="oppList"></div>
     </div>
   </div>
 </div>
 
-<!-- EMOTION CURVE -->
-<div class="section fade-in-2" id="emotion">
-  <div class="section-header">
-    <span class="section-num">01</span>
-    <span class="section-title">Emotionskurva — kundens upplevda känsla längs resan</span>
-    <div class="section-line"></div>
-  </div>
-  <div class="card">
-    <div class="ec-wrap">
-      <div class="ec-topbar">
-        <div>
-          <div class="ec-title">Sentiment per fas (0 = negativt, 100 = positivt)</div>
-          <div class="ec-sub">Baserat på 80 djupintervjuer + 15 901 NPS-svar · Lila prickar = moments of truth</div>
-        </div>
-        <div class="seg-strip" id="ecSegStrip">
-          <button class="seg-btn active" onclick="setEcSeg('alla',this)">Alla</button>
-          <button class="seg-btn" onclick="setEcSeg('hallbar',this)">Hållbar</button>
-          <button class="seg-btn" onclick="setEcSeg('ny',this)">Ny kund</button>
-          <button class="seg-btn" onclick="setEcSeg('lojal',this)">Lojal 2+ år</button>
-          <button class="seg-btn" onclick="setEcSeg('risk',this)">Churn-risk</button>
-        </div>
-      </div>
-
-      <div class="ec-chart-area" id="ecChartArea">
-        <canvas id="ecCanvas" aria-label="Emotionskurva längs kundresan">Emotionskurva för Lysas kundresa med sentiment per fas.</canvas>
-        <div class="ec-tooltip-box" id="ecTooltip"></div>
-      </div>
-
-      <div class="ec-phases-row" id="ecPhasesRow">
-        <div class="ec-phase-tab" onclick="focusEcPhase(0)"><span class="ec-phase-num">01</span><span class="ec-phase-name">Sparbehov</span></div>
-        <div class="ec-phase-tab" onclick="focusEcPhase(1)"><span class="ec-phase-num">02</span><span class="ec-phase-name">Awareness</span></div>
-        <div class="ec-phase-tab" onclick="focusEcPhase(2)"><span class="ec-phase-num">03</span><span class="ec-phase-name">Onboarding</span></div>
-        <div class="ec-phase-tab" onclick="focusEcPhase(3)"><span class="ec-phase-num">04</span><span class="ec-phase-name">Aktivering</span></div>
-        <div class="ec-phase-tab" onclick="focusEcPhase(4)"><span class="ec-phase-num">05</span><span class="ec-phase-name">Engagemang</span></div>
-        <div class="ec-phase-tab" onclick="focusEcPhase(5)"><span class="ec-phase-num">06</span><span class="ec-phase-name">Churn</span></div>
-      </div>
-
-      <div class="ec-cards-row" id="ecCardsRow"></div>
-
-      <div class="ec-legend">
-        <div class="leg-item"><span class="leg-pip" style="background:var(--green)"></span>Positiv</div>
-        <div class="leg-item"><span class="leg-pip" style="background:var(--amber)"></span>Ambivalent</div>
-        <div class="leg-item"><span class="leg-pip" style="background:var(--red)"></span>Negativ</div>
-        <div class="leg-item"><span class="leg-pip" style="background:var(--purple);outline:2px solid var(--bg-card);outline-offset:-2px"></span>Moment of truth</div>
+<div class="journey fi2">
+  <div class="jtbar">
+    <div class="jtbar-l">
+      <div class="jt-title">Kundreseinstrument — emotionskurva + touchpoints + metrics</div>
+      <div class="jt-sub">Lila prickar = moments of truth · Klicka fas för fokus och touchpoints · Klicka Insights för prioriteringsanalys</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="pills" id="segPills">
+        <button class="pb on" onclick="setSegBtn('alla',this)">Alla</button>
+        <button class="pb" onclick="setSegBtn('hallbar',this)">Hållbar</button>
+        <button class="pb" onclick="setSegBtn('ny',this)">Ny kund</button>
+        <button class="pb" onclick="setSegBtn('lojal',this)">Lojal 2+ år</button>
+        <button class="pb" onclick="setSegBtn('risk',this)">Churn-risk</button>
       </div>
     </div>
+  </div>
+
+  <!-- phase header -->
+  <div class="cg ph-bar" id="phBar">
+    <div class="ph-spacer"></div>
+    <div class="ph-cell" onclick="toggleCol(0)"><div class="ph-num">01</div><div class="ph-name">Sparbehov</div><div class="ph-sub">Utanför Lysa</div></div>
+    <div class="ph-cell" onclick="toggleCol(1)"><div class="ph-num">02</div><div class="ph-name">Awareness</div><div class="ph-sub">Kanaler & val</div></div>
+    <div class="ph-cell" onclick="toggleCol(2)"><div class="ph-num">03</div><div class="ph-name">Onboarding</div><div class="ph-sub">Bli kund</div></div>
+    <div class="ph-cell" onclick="toggleCol(3)"><div class="ph-num">04</div><div class="ph-name">Aktivering</div><div class="ph-sub">First value</div></div>
+    <div class="ph-cell" onclick="toggleCol(4)"><div class="ph-num">05</div><div class="ph-name">Engagemang</div><div class="ph-sub">Aktiv användning</div></div>
+    <div class="ph-cell" onclick="toggleCol(5)"><div class="ph-num">06</div><div class="ph-name">Churn</div><div class="ph-sub">Risk & exit</div></div>
+  </div>
+
+  <!-- emotion curve -->
+  <div class="cg ec-strip">
+    <div class="ec-lbl">
+      <div class="ec-lbl-t">Emotionskurva</div>
+      <div class="ec-lbl-s">Sentiment 0–100 · NPS + intervjuer</div>
+    </div>
+    <div class="ec-area" id="ecArea">
+      <canvas id="ecCanvas" aria-label="Emotionskurva längs kundresan"></canvas>
+      <div class="ec-vline" id="vline"></div>
+      <div class="tt" id="ecTt"></div>
+    </div>
+  </div>
+
+  <!-- emotion cards -->
+  <div class="cg ec-cards" id="ecCards">
+    <div class="ec-spc"></div>
+  </div>
+
+  <!-- touchpoints toggle row -->
+  <div class="tp-toggle-row" id="tpToggleRow" onclick="toggleTp()">
+    <span class="tp-toggle-lbl"><i class="ti ti-touch" style="font-size:10px;margin-right:4px"></i>Touchpoints — klicka för att expandera</span>
+    <i class="ti ti-chevron-down tp-toggle-icon" id="tpIcon"></i>
+  </div>
+
+  <!-- touchpoints strip -->
+  <div class="tp-strip" id="tpStrip">
+    <div class="tp-lbl">
+      <div class="tp-lbl-t">Touchpoints</div>
+      <div class="tp-lbl-s">Per fas · kval + kvant</div>
+    </div>
+    <!-- 6 columns filled by JS -->
+  </div>
+
+  <!-- matrix body -->
+  <div id="mxBody"></div>
+
+  <div class="leg-bar">
+    <div class="li"><span class="lpip" style="background:var(--green)"></span>Positiv</div>
+    <div class="li"><span class="lpip" style="background:var(--amber)"></span>Ambivalent</div>
+    <div class="li"><span class="lpip" style="background:var(--red)"></span>Negativ</div>
+    <div class="li"><span class="lpip" style="background:var(--purple)"></span>Moment of truth</div>
+    <div class="li" style="margin-left:8px"><span class="lpip tpip tq"></span>Kvantitativ</div>
+    <div class="li"><span class="lpip tpip tql"></span>Kvalitativ</div>
+    <div class="li"><span class="lpip tpip tb"></span>Beteende</div>
   </div>
 </div>
 
-<!-- MATRIX -->
-<div class="section mt-24 fade-in-3" id="matrix">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <span class="section-title">Kundresematris — kopplade metrics per fas</span>
-    <div class="section-line"></div>
-  </div>
-  <div class="card">
-    <div class="mx-controls">
-      <div class="mx-title">Kvalitativa + kvantitativa metrics · klicka en cell för detaljer</div>
-      <div class="role-pills">
-        <button class="role-pill active" onclick="setRole('all',this)">Alla</button>
-        <button class="role-pill" onclick="setRole('designer',this)">Designer</button>
-        <button class="role-pill" onclick="setRole('pm',this)">PM</button>
-        <button class="role-pill" onclick="setRole('cx',this)">CX</button>
-        <button class="role-pill" onclick="setRole('leadership',this)">Leadership</button>
-      </div>
-    </div>
-
-    <div class="mx-phase-header" id="mxPhaseHeader">
-      <div class="mx-ph-spacer"></div>
-      <div class="mx-ph" onclick="focusMxCol(0)">
-        <div class="mx-ph-num">01</div>
-        <div class="mx-ph-name">Sparbehov</div>
-        <div class="mx-ph-sub">Utanför Lysa</div>
-      </div>
-      <div class="mx-ph" onclick="focusMxCol(1)">
-        <div class="mx-ph-num">02</div>
-        <div class="mx-ph-name">Awareness</div>
-        <div class="mx-ph-sub">Kanaler & val</div>
-      </div>
-      <div class="mx-ph" onclick="focusMxCol(2)">
-        <div class="mx-ph-num">03</div>
-        <div class="mx-ph-name">Onboarding</div>
-        <div class="mx-ph-sub">Bli kund</div>
-      </div>
-      <div class="mx-ph" onclick="focusMxCol(3)">
-        <div class="mx-ph-num">04</div>
-        <div class="mx-ph-name">Aktivering</div>
-        <div class="mx-ph-sub">First value</div>
-      </div>
-      <div class="mx-ph" onclick="focusMxCol(4)">
-        <div class="mx-ph-num">05</div>
-        <div class="mx-ph-name">Engagemang</div>
-        <div class="mx-ph-sub">Aktiv användning</div>
-      </div>
-      <div class="mx-ph" onclick="focusMxCol(5)">
-        <div class="mx-ph-num">06</div>
-        <div class="mx-ph-name">Churn</div>
-        <div class="mx-ph-sub">Risk & exit</div>
-      </div>
-    </div>
-
-    <div id="mxBody"></div>
-  </div>
-</div>
-
-</div><!-- end page-wrap -->
-
-<!-- FOOTER -->
 <footer>
-  <div class="foot-left">Lysa Customer Intelligence · Syntetisk demo · Genererad 2026-05-19</div>
-  <div class="foot-right">
-    <span class="foot-tag">1 500 kunder</span>
-    <span class="foot-tag">151 000 datapunkter</span>
-    <span class="foot-tag">80 intervjuer</span>
+  <span class="ft">Lysa Customer Intelligence · Syntetisk demo · 2026-05-19</span>
+  <div style="display:flex;gap:7px">
+    <span class="ft ftag">1 500 kunder</span>
+    <span class="ft ftag">151 000 datapunkter</span>
+    <span class="ft ftag">80 djupintervjuer</span>
   </div>
 </footer>
 
-<!-- DETAIL OVERLAY -->
-<div class="overlay-bg" id="overlayBg" onclick="closeOverlay()">
-  <div class="overlay-card" onclick="event.stopPropagation()">
-    <button class="ov-close" onclick="closeOverlay()"><i class="ti ti-x"></i></button>
+<!-- OVERLAY -->
+<div class="ov-bg" id="ovBg" onclick="closeOv()">
+  <div class="ov-card" onclick="event.stopPropagation()">
+    <button class="ov-x" onclick="closeOv()"><i class="ti ti-x"></i></button>
     <div class="ov-title" id="ovTitle"></div>
     <div class="ov-phase" id="ovPhase"></div>
-    <div id="ovStats"></div>
-    <div class="ov-quote-wrap" id="ovQuotes"></div>
+    <div id="ovRows"></div>
+    <div id="ovQt"></div>
+  </div>
+</div>
+
+<!-- INSIGHTS DRAWER -->
+<div class="ins-panel" id="insPanel" onclick="handleInsClick(event)">
+  <div class="ins-drawer">
+    <div class="ins-header">
+      <div class="ins-h-l">
+        <h2>Insights & prioritering</h2>
+        <p id="insSubtitle">Analyserar nuvarande segment och vy…</p>
+      </div>
+      <button class="ins-close" onclick="closeInsights()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="ins-body" id="insBody">
+      <div class="ins-loading" id="insLoading">
+        <div class="spinner"></div>
+        <span>Analyserar data…</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-/* ─────────────────────────────────────────────
+/* ════════════════════════════════════════
    DATA
-───────────────────────────────────────────── */
-const PHASE_NAMES = ['Sparbehov','Awareness','Onboarding','Aktivering','Engagemang','Churn'];
+════════════════════════════════════════ */
+const PH = ['Sparbehov','Awareness','Onboarding','Aktivering','Engagemang','Churn'];
+const PK = ['sparbehov','awareness','onboarding','aktivering','engagemang','churn'];
 
 const SEGS = {
-  alla:        { curve: [38,42,72,78,65,20], nps:62, csat:'4.1', ob_ease:'4.2', retention:'87%', churn:'13%', sessions:'8.2', deposit:'72%', apprating:'4.3', support_csat:'4.0' },
-  bred:        { curve: [38,41,71,77,63,20], nps:60, csat:'4.0', ob_ease:'4.3', retention:'88%', churn:'12%', sessions:'7.9', deposit:'70%', apprating:'4.2', support_csat:'3.9' },
-  hallbar:     { curve: [42,50,78,84,72,18], nps:67, csat:'4.3', ob_ease:'4.1', retention:'91%', churn:'9%',  sessions:'9.1', deposit:'76%', apprating:'4.5', support_csat:'4.2' },
-  ny:          { curve: [35,44,68,82,70,14], nps:58, csat:'4.2', ob_ease:'4.2', retention:'92%', churn:'8%',  sessions:'11.4',deposit:'68%', apprating:'4.4', support_csat:'4.1' },
-  lojal:       { curve: [45,48,76,80,78,22], nps:71, csat:'4.4', ob_ease:null,  retention:'96%', churn:'4%',  sessions:'6.1', deposit:'84%', apprating:'4.6', support_csat:'4.3' },
-  risk:        { curve: [30,36,55,52,30,18], nps:41, csat:'3.2', ob_ease:null,  retention:'61%', churn:'39%', sessions:'2.1', deposit:'38%', apprating:'3.1', support_csat:'3.2' },
-  storportfolj:{ curve: [40,45,74,80,68,19], nps:74, csat:'4.5', ob_ease:'4.0', retention:'94%', churn:'6%',  sessions:'7.8', deposit:'88%', apprating:'4.4', support_csat:'4.3' },
+  alla:        {c:[38,42,72,78,65,20],nps:62, csat:'4.1',ob:'4.2',ret:'87%',churn:'13%',sess:'8.2', dep:'72%',app:'4.3',sup:'4.0',aum:'142k',rev:'340',adopt:'5.2',scost:'38'},
+  bred:        {c:[38,41,71,77,63,20],nps:60, csat:'4.0',ob:'4.3',ret:'88%',churn:'12%',sess:'7.9', dep:'70%',app:'4.2',sup:'3.9',aum:'128k',rev:'310',adopt:'4.9',scost:'41'},
+  hallbar:     {c:[42,50,78,84,72,18],nps:67, csat:'4.3',ob:'4.1',ret:'91%',churn:'9%', sess:'9.1', dep:'76%',app:'4.5',sup:'4.2',aum:'156k',rev:'374',adopt:'5.7',scost:'32'},
+  ny:          {c:[35,44,68,82,70,14],nps:58, csat:'4.2',ob:'4.2',ret:'92%',churn:'8%', sess:'11.4',dep:'68%',app:'4.4',sup:'4.1',aum:'48k', rev:'115',adopt:'2.8',scost:'52'},
+  lojal:       {c:[45,48,76,80,78,22],nps:71, csat:'4.4',ob:'–',  ret:'96%',churn:'4%', sess:'6.1', dep:'84%',app:'4.6',sup:'4.3',aum:'268k',rev:'644',adopt:'7.1',scost:'22'},
+  risk:        {c:[30,36,55,52,30,18],nps:41, csat:'3.2',ob:'–',  ret:'61%',churn:'39%',sess:'2.1', dep:'38%',app:'3.1',sup:'3.2',aum:'89k', rev:'214',adopt:'2.9',scost:'88'},
+  storportfolj:{c:[40,45,74,80,68,19],nps:74, csat:'4.5',ob:'4.0',ret:'94%',churn:'6%', sess:'7.8', dep:'88%',app:'4.4',sup:'4.3',aum:'412k',rev:'989',adopt:'6.8',scost:'28'},
 };
 
-const PHASE_CARDS = [
-  { emotion:'Osäker men motiverad',    color:'#BA7517', quote:'"Vet att jag borde spara men vet inte hur."',           metrics:[{l:'Primärt mål',v:'Pension/Bostad'},{l:'Känsla',v:'Ambivalent'}],         mot:'Sparbeslutet tas' },
-  { emotion:'Nyfiken men överväldigad',color:'#BA7517', quote:'"Hittade Lysa via podden. Lägsta avgiften jag sett."', metrics:[{l:'Referral',v:'Blogg/Podcast 38%'},{l:'Tid till beslut',v:'8 dgr'}],      mot:'Lysa väljs' },
-  { emotion:'Lättad och imponerad',    color:'#1D9E75', quote:'"Fem minuter med BankID. Enklare än väntat."',          metrics:[{l:'Ease score',v:'4.2/5'},{l:'Median tid',v:'8 min'}],                     mot:'Konto öppnat' },
-  { emotion:'Entusiastisk och trygg',  color:'#1D9E75', quote:'"Satte igång autogiro direkt — nu sköter det sig."',   metrics:[{l:'First deposit',v:'68% dag 1–7'},{l:'Autogiro dag 1',v:'44%'}],           mot:'Första insättning' },
-  { emotion:'Nöjd men passiv',         color:'#1D9E75', quote:'"Loggar in en gång i månaden. Gillar att det sköter sig självt."', metrics:[{l:'NPS',v:'62'},{l:'Sessioner/mån',v:'8.2'}],      mot:'Set & forget' },
-  { emotion:'Besviken eller likgiltig',color:'#A32D2D', quote:'"Inte missnöjd med Lysa — behövde bara pengarna."',    metrics:[{l:'Exit CSAT',v:'3.2/5'},{l:'Skulle återvända',v:'42%'}],                  mot:'Utträde' },
+/* Touchpoints per phase — konkreta produktmoment */
+const TP = {
+  sparbehov:[
+    {n:'lysa.se landningssida',  sat:'4.1', note:'Första intrycket'},
+    {n:'Avgiftskalkylator',      sat:'4.3', note:'Jämför vs bank'},
+    {n:'Rika Tillsammans-länk',  sat:'–',   note:'Extern referral'},
+  ],
+  awareness:[
+    {n:'Starta konto-knappen',   sat:'4.2', note:'62% → registrering'},
+    {n:'FAQ / Hur funkar Lysa',  sat:'3.9', note:'Vanligaste frågor'},
+    {n:'App Store-sida',         sat:'4.3', note:'Förregistrering'},
+  ],
+  onboarding:[
+    {n:'BankID-identifiering',   sat:'4.6', note:'Drop-off: 9%'},
+    {n:'Risknivå-quiz',          sat:'3.8', note:'Drop-off: 22% ⚠️'},
+    {n:'Portföljförslag',        sat:'4.4', note:'Drop-off: 12%'},
+    {n:'KYC-formulär',           sat:'3.5', note:'Drop-off: 5%'},
+  ],
+  aktivering:[
+    {n:'Första insättning',      sat:'4.0', note:'68% dag 1–7'},
+    {n:'Autogiro-setup',         sat:'4.3', note:'44% dag 1'},
+    {n:'Portföljvy dag 1',       sat:'4.2', note:'Bekräftelse-moment'},
+    {n:'Val hållbar / bred',     sat:'3.7', note:'40% byter fokus'},
+  ],
+  engagemang:[
+    {n:'Logga in (Face/Touch ID)',sat:'4.5', note:'8.2 sess/mån'},
+    {n:'Portföljutveckling',     sat:'4.2', note:'90% per session'},
+    {n:'Ändra risknivå',         sat:'3.4', note:'Svår att hitta ⚠️'},
+    {n:'Skatterapport',          sat:'4.4', note:'55% använder'},
+    {n:'Kontakta support',       sat:'3.9', note:'12% / år'},
+  ],
+  churn:[
+    {n:'Minskad inloggning',     sat:'–',   note:'Signal: <2/mån'},
+    {n:'Uttag-flöde',            sat:'3.8', note:'13% av churnade'},
+    {n:'Exit-enkät',             sat:'–',   note:'48% svarar'},
+    {n:'Post-churn outreach',    sat:'–',   note:'0% idag ⚠️'},
+  ],
+};
+
+/* Matrix rows */
+const ROWS = [
+  {id:'mindset',   n:'Tankesätt & mål',     t:'ql',src:'Djupintervjuer',       tag:'tint',roles:['all','designer','pm','cx','leadership'],
+   cells:{
+    sparbehov:{h:'Viljan finns — vägen saknas',  q:'"Vet att jag borde spara men vet inte hur eller var jag ska börja."', d:[{l:'Primärt mål',v:'Pension 34%, Bostad 28%'},{l:'Känsla',v:'Ambivalent — vill men vet inte hur'},{l:'Intervjuer',v:'80 djupintervjuer'}]},
+    awareness: {h:'Avgiften är deal-breaker',     q:'"Tröttnade på höga avgifter hos banken och sökte ett billigare alternativ."', d:[{l:'Trigger',v:'Hög avgift / vänners tips'},{l:'Kanal',v:'Rika Tillsammans-bloggen'},{l:'Tid till beslut',v:'Median 8 dagar'}]},
+    onboarding:{h:'Positivt överraskad',          q:'"Snabbare än jag trodde. BankID var smidigt — inga papper alls."', d:[{l:'Vanligaste friction',v:'Förvirring kring risknivå'},{l:'Tid',v:'Median 8 min'},{l:'Rekommenderar',v:'82%'}]},
+    aktivering:{h:'Lättnad — nu rullar det',      q:'"Satte igång autogiro direkt. Nu händer det av sig självt och jag behöver inte tänka på det."', d:[]},
+    engagemang:{h:'Passiv tillit — inte ointresse',q:'"Loggar in en gång i månaden. Jag gillar att det sköter sig — det är hela poängen."', d:[]},
+    churn:     {h:'Livshändelse, sällan ilska',   q:'"Inte missnöjd med Lysa alls — behövde bara likviditeten till något annat."', d:[{l:'Känsla vid exit',v:'Neutral, inte bitter'},{l:'Skulle återvända',v:'42%'}]},
+   }},
+  {id:'nps',       n:'NPS',                 t:'q', src:'Kvartalsvisa enkäter', tag:'tnps',roles:['all','pm','leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'68',l:'NPS post-onboarding',tr:{d:'up',t:'+4 vs Q1'}},aktivering:{v:'64',l:'NPS vid first deposit',tr:{d:'up',t:'+2'}},engagemang:{v:'SEG_NPS',l:'Löpande NPS',tr:{d:'up',t:'+6 YoY'}},churn:{v:'22',l:'Exit NPS',tr:{d:'dn',t:'−40 vs aktiv'}}}},
+  {id:'csat',      n:'CSAT',                t:'q', src:'Löpande enkäter',      tag:'tcsat',roles:['all','cx','pm'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'4.2',l:'Onboarding ease /5',tr:{d:'up',t:'+0.2'}},aktivering:{v:'4.1',l:'First experience /5',tr:{d:'fl',t:'stabil'}},engagemang:{v:'SEG_CSAT',l:'Löpande CSAT /5',tr:{d:'up',t:'+0.1'}},churn:{v:'3.2',l:'Exit CSAT /5',tr:{d:'dn',t:'−0.9'}}}},
+  {id:'onb_met',   n:'Onboarding metrics',  t:'q', src:'Onboarding-enkäter',   tag:'tsrv',roles:['all','designer','pm','cx'],
+   cells:{sparbehov:{e:1},awareness:{v:'8',l:'Median sign-up tid (min)',tr:{d:'fl',t:'mål: 7'}},onboarding:{v:'SEG_OB',l:'Ease score /5',tr:{d:'up',t:'+0.1'}},aktivering:{v:'82%',l:'Rekommenderar onboardingen',tr:{d:'up',t:'+3%'}},engagemang:{e:1},churn:{e:1}}},
+  {id:'retention', n:'Retention & churn',   t:'q', src:'Retention snapshots',  tag:'tcsat',roles:['all','pm','leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'92%',l:'Dag-30 retention',tr:{d:'up',t:'+1%'}},aktivering:{v:'88%',l:'Dag-90 retention',tr:{d:'fl',t:'stabil'}},engagemang:{v:'SEG_RET',l:'12-mån retention',tr:{d:'up',t:'+2%'}},churn:{v:'SEG_CHURN',l:'Churn rate',tr:{d:'dn',t:'−2% YoY'}}}},
+  /* Leadership-only business rows */
+  {id:'aum',       n:'AUM per kund (SEK)',   t:'q', src:'Business metrics',    tag:'tbus',roles:['leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{e:1},aktivering:{v:'SEG_AUM',l:'Median AUM vid aktivering',tr:{d:'up',t:'+8k YoY'}},engagemang:{v:'SEG_AUM',l:'Median AUM aktiv kund',tr:{d:'up',t:'+12% YoY'}},churn:{v:'SEG_AUM',l:'AUM vid exit',tr:{d:'dn',t:'−22% vs aktiv'}}}},
+  {id:'rev',       n:'Intäkt per kund (SEK/år)',t:'q',src:'Business metrics',  tag:'tbus',roles:['leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{e:1},aktivering:{v:'SEG_REV',l:'Intäkt år 1',tr:{d:'up',t:''}},engagemang:{v:'SEG_REV',l:'Intäkt aktiv kund/år',tr:{d:'up',t:'+9% YoY'}},churn:{e:1}}},
+  {id:'churnscore',n:'Churn risk-score',      t:'q', src:'Prediktiv modell',   tag:'tbus',roles:['leadership','pm'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{e:1},aktivering:{v:'12%',l:'Hög-risk dag 90',tr:{d:'fl',t:''}},engagemang:{v:'SEG_CHURN',l:'Aktiva med hög risk',tr:{d:'dn',t:'−2pp YoY'}},churn:{v:'100%',l:'Per definition churnad',tr:{d:'fl',t:''}}}},
+  {id:'adoptbiz',  n:'Adoption index',         t:'q', src:'Adoption metrics',  tag:'tbus',roles:['leadership','pm'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'2.1',l:'Funktioner dag 1',tr:{d:'fl',t:'av 10'}},aktivering:{v:'3.8',l:'Funktioner månad 1',tr:{d:'up',t:''}},engagemang:{v:'SEG_ADOPT',l:'Funktioner median aktiv',tr:{d:'up',t:'+0.4 YoY'}},churn:{v:'2.9',l:'Pre-churn index',tr:{d:'dn',t:'−2.3'}}}},
+  {id:'scost',     n:'Support cost index',     t:'q', src:'Business metrics',  tag:'tbus',roles:['leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'SEG_SCOST',l:'Kostnad per onboarding-ärende',tr:{d:'dn',t:'−8% YoY'}},aktivering:{e:1},engagemang:{v:'SEG_SCOST',l:'Support cost index',tr:{d:'dn',t:'−12% YoY'}},churn:{v:'SEG_SCOST',l:'Support cost pre-churn',tr:{d:'up',t:'+31% vs snitt'}}}},
+  {id:'sessions',  n:'Appsessioner',            t:'b', src:'App usage data',   tag:'tuse',roles:['all','designer','pm'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'3.1',l:'Sessioner vecka 1',tr:{d:'fl',t:''}},aktivering:{v:'11',l:'Sessioner månad 1',tr:{d:'up',t:''}},engagemang:{v:'SEG_SESS',l:'Sessioner/mån (median)',tr:{d:'fl',t:'iOS 62%'}},churn:{v:'1.8',l:'Sessioner/mån pre-churn',tr:{d:'dn',t:'−78%'}}}},
+  {id:'deposit',   n:'Insättningsbeteende',     t:'b', src:'App + adoption',   tag:'tuse',roles:['all','pm','designer'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'68%',l:'Insättning dag 1–7',tr:{d:'fl',t:''}},aktivering:{v:'SEG_DEP',l:'Autogiro uppsatt',tr:{d:'up',t:'+5% YoY'}},engagemang:{v:'84%',l:'Aktiva insättningar',tr:{d:'up',t:'+3%'}},churn:{v:'38%',l:'Insättning 60 dgr pre-churn',tr:{d:'dn',t:'−46%'}}}},
+  {id:'appstore',  n:'App Store betyg',         t:'q', src:'App Store & Play', tag:'tapp',roles:['all','designer','pm','leadership'],
+   cells:{sparbehov:{e:1},awareness:{v:'4.3',l:'Snittbetyg (600 reviews)',tr:{d:'up',t:'+0.2 vs 2024'}},onboarding:{v:'4.5',l:'Betyg: onboarding-kommentarer',tr:{d:'up',t:''}},aktivering:{e:1},engagemang:{v:'SEG_APP',l:'Löpande betyg',tr:{d:'fl',t:'iOS 4.4 / Android 4.2'}},churn:{v:'3.1',l:'Betyg churnade kunder',tr:{d:'dn',t:''}}}},
+  {id:'support',   n:'Support & ärenden',       t:'q', src:'Tickets + CSAT',  tag:'tcsat',roles:['all','cx','leadership'],
+   cells:{sparbehov:{e:1},awareness:{e:1},onboarding:{v:'12%',l:'Kunder med ärende i onboarding',tr:{d:'dn',t:'−3% YoY'}},aktivering:{v:'8%',l:'Ärenden inom 30 dgr',tr:{d:'dn',t:''}},engagemang:{v:'SEG_SUP',l:'Support CSAT /5',tr:{d:'fl',t:'Median 8h'}},churn:{v:'18%',l:'Churnkunder stötte på support',tr:{d:'up',t:'+5%'}}}},
+  {id:'support_qual', n:'Support — kundröster', t:'ql',src:'Fritext + sentiment', tag:'tcsat',roles:['all','cx','designer','pm'],
+   cells:{
+    sparbehov:{e:1},
+    awareness:{
+      h:'Förvirring kring produktval',
+      q:'"Förstår inte skillnaden på ISK och kapitalförsäkring. Vilket är bäst för mig?"',
+      sent:'neutral', sentlbl:'Neutral 58% · Negativ 28%',
+      d:[{l:'Vanligaste ämne',v:'Kontoform (ISK vs KF)'},{l:'Volym',v:'14% av awareness-ärenden'},{l:'Sentiment',v:'Neutral/Förvirrad'}]},
+    onboarding:{
+      h:'BankID-problem och risknivå-osäkerhet',
+      q:'"Fastnade på risknivå-steget. Vad händer om jag väljer fel? Kan jag ändra sen?"',
+      sent:'neg', sentlbl:'Negativ 44% · Neutral 41%',
+      d:[{l:'Top 2 ämnen',v:'BankID-fel (31%) + Risknivå (29%)'},{l:'Lösningstid',v:'Median 4h'},{l:'CSAT efter',v:'3.8/5'}]},
+    aktivering:{
+      h:'Insättning — osäkerhet kring timing',
+      q:'"Har skickat bankgiro för 3 dagar sen, ser ingenting i appen. Är det normalt?"',
+      sent:'neg', sentlbl:'Negativ 52% · Neutral 35%',
+      d:[{l:'Vanligaste fråga',v:'Var är mina pengar?'},{l:'Lösningstid',v:'Median 6h'},{l:'Minskar med',v:'Statusnotis i app'}]},
+    engagemang:{
+      h:'Navigering och skattefrågor',
+      q:'"Hur hittar jag skatterapporten? Vill exportera för deklarationen."',
+      sent:'pos', sentlbl:'Positiv 41% · Neutral 45%',
+      d:[{l:'Top ämnen',v:'Skatt (28%) + Riskändring (24%) + Uttag (18%)'},{l:'CSAT efter',v:'4.0/5'},{l:'Chatt-önskan',v:'67% vill ha live-chatt'}]},
+    churn:{
+      h:'Avslut och frustration — outnyttjat fönster',
+      q:'"Avslutade eftersom jag behövde pengarna snabbt. Ingen hörde av sig efteråt."',
+      sent:'neg', sentlbl:'Negativ 61% · Neutral 31%',
+      d:[{l:'Vanligaste anledning',v:'Livsförändring (42%) + Konkurrent (28%)'},{l:'Outreach post-churn',v:'0% idag'},{l:'Återaktivering',v:'42% öppna för det'}]},
+   }},
+  {id:'qualimpr',  n:'Förbättringsinsikter',    t:'ql',src:'Intervjuer + enkäter',tag:'tint',roles:['all','designer','pm','cx'],
+   cells:{
+    sparbehov:{e:1},
+    awareness:{
+      h:'Bygg ett interaktivt jämförelseverktyg',
+      q:'Lägg till "Jämför din nuvarande fond" på lysa.se — kunden matar in avgift och Lysa visar skillnaden i kr efter 10 år. Konverterar besökare som jämför aktivt.',
+      d:[{l:'Typ',v:'Feature — webb'},{l:'Effort',v:'Medel'},{l:'Reward',v:'Hög konverteringseffekt'}]},
+    onboarding:{
+      h:'Gör risknivå-steget scenario-baserat',
+      q:'"Om du investerat 100 000 kr med denna risknivå 2019–2024 hade du haft X kr och sett max −Y kr under en nedgång." Ersätt glidar med tre konkreta scenarion.',
+      d:[{l:'Typ',v:'UX-redesign — app + webb'},{l:'Effort',v:'Medel'},{l:'Reward',v:'22% lägre drop-off'}]},
+    aktivering:{
+      h:'Flytta autogiro till onboarding-flödet',
+      q:'Autogiro är Lysas starkaste retention-mekanism — kunder med autogiro churnar 40% mindre. Idag sätts det upp av 44% dag 1. Gör det till ett obligatoriskt steg direkt efter portföljförslaget, inte en opt-in efteråt.',
+      d:[{l:'Typ',v:'Onboarding-flöde'},{l:'Effort',v:'Låg'},{l:'Reward',v:'Retention +12% estimerat'}]},
+    engagemang:{
+      h:'Synliggör "Ändra risknivå" på dashboarden',
+      q:'Funktionen används av 28% men tar i snitt 5 min att hitta. En tydlig "Justera din risk"-länk med tooltip direkt på portföljskärmen löser detta. Lägg till vad förändringen innebär i kronor.',
+      d:[{l:'Typ',v:'UI-förändring — app'},{l:'Effort',v:'Låg'},{l:'Reward',v:'CSAT +0.4 estimerat'}]},
+    churn:{
+      h:'Starta ett post-churn outreach-program',
+      q:'Idag kontaktas 0% av churnade kunder. 42% uppger att de kan tänka sig återvända. En automatiserad 30-dagars e-postsekvens med portföljsammandrag och enkel återaktivering är direkt genomförbar.',
+      d:[{l:'Typ',v:'CRM-automation'},{l:'Effort',v:'Låg'},{l:'Reward',v:'Win-back 8–12% estimerat'}]},
+   }},
 ];
 
-const MX_ROWS = [
-  { id:'mindset', name:'Tankesätt & mål', type:'qual', src:'Djupintervjuer', tag:'tag-interview', roles:['all','designer','pm','cx','leadership'],
-    cells:{ sparbehov:{quote:'Sparar till pension, bostad, barnets framtid. Osäker på rätt form.',detail:[{l:'Primärt mål',v:'Pension 34%, Bostad 28%'},{l:'Känsla',v:'Ambivalent — vill men vet inte hur'},{l:'Intervjuer',v:'80 djupintervjuer'}]}, awareness:{quote:'"Tröttnade på höga avgifter hos banken."',detail:[{l:'Trigger',v:'Hög avgift / vänners tips'},{l:'Kanal',v:'Rika Tillsammans-bloggen'},{l:'Tid till beslut',v:'Median 8 dagar'}]}, onboarding:{quote:'"Snabbare än jag trodde. BankID var smidigt."',detail:[{l:'Vanligaste friction',v:'Förvirring kring risknivå'},{l:'Tid',v:'Median 8 min'},{l:'Rekommenderar',v:'82%'}]}, aktivering:{quote:'"Satte igång autogiro direkt — nu händer det av sig självt."',detail:[]}, engagemang:{quote:'"Loggar in en gång i månaden, vill inte hålla på mer."',detail:[]}, churn:{quote:'"Inte missnöjd med Lysa — behövde bara pengarna."',detail:[{l:'Känsla vid exit',v:'Neutral, inte bitter'},{l:'Skulle återvända',v:'42%'}]} }
-  },
-  { id:'nps', name:'NPS', type:'quant', src:'Kvartalsvisa enkäter', tag:'tag-nps', roles:['all','pm','leadership'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'68',lbl:'NPS post-onboarding',trend:{d:'up',v:'+4 vs Q1'}}, aktivering:{val:'64',lbl:'NPS vid first deposit',trend:{d:'up',v:'+2'}}, engagemang:{val:'SEG_NPS',lbl:'Löpande NPS',trend:{d:'up',v:'+6 YoY'}}, churn:{val:'22',lbl:'Exit NPS',trend:{d:'down',v:'−40 vs aktiv'}} }
-  },
-  { id:'csat', name:'CSAT', type:'quant', src:'Löpande enkäter', tag:'tag-csat', roles:['all','cx','pm','leadership'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'4.2',lbl:'Onboarding ease /5',trend:{d:'up',v:'+0.2'}}, aktivering:{val:'4.1',lbl:'First experience /5',trend:{d:'flat',v:'stabil'}}, engagemang:{val:'SEG_CSAT',lbl:'Löpande CSAT /5',trend:{d:'up',v:'+0.1'}}, churn:{val:'3.2',lbl:'Exit CSAT /5',trend:{d:'down',v:'−0.9'}} }
-  },
-  { id:'onboarding', name:'Onboarding metrics', type:'quant', src:'Onboarding-enkäter', tag:'tag-survey', roles:['all','designer','pm','cx'],
-    cells:{ sparbehov:{empty:true}, awareness:{val:'8',lbl:'Min. median sign-up tid',trend:{d:'flat',v:'mål: 7 min'}}, onboarding:{val:'SEG_OB',lbl:'Ease score /5',trend:{d:'up',v:'+0.1'}}, aktivering:{val:'82%',lbl:'Rekommenderar onboardingen',trend:{d:'up',v:'+3%'}}, engagemang:{empty:true}, churn:{empty:true} }
-  },
-  { id:'retention', name:'Retention & churn', type:'quant', src:'Retention snapshots', tag:'tag-csat', roles:['all','pm','leadership'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'92%',lbl:'Dag-30 retention',trend:{d:'up',v:'+1%'}}, aktivering:{val:'88%',lbl:'Dag-90 retention',trend:{d:'flat',v:'stabil'}}, engagemang:{val:'SEG_RET',lbl:'12-mån retention',trend:{d:'up',v:'+2%'}}, churn:{val:'SEG_CHURN',lbl:'Churn rate',trend:{d:'down',v:'−2% YoY'}} }
-  },
-  { id:'sessions', name:'Appsessioner', type:'behavioral', src:'App usage data', tag:'tag-usage', roles:['all','designer','pm'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'3.1',lbl:'Sessioner vecka 1',trend:{d:'flat',v:''}}, aktivering:{val:'11',lbl:'Sessioner månad 1',trend:{d:'up',v:'↑ hög nyfikenhet'}}, engagemang:{val:'SEG_SESS',lbl:'Sessioner/månad (median)',trend:{d:'flat',v:'iOS 62%'}}, churn:{val:'1.8',lbl:'Sessioner/mån 60 dgr pre-churn',trend:{d:'down',v:'−78%'}} }
-  },
-  { id:'deposit', name:'Insättningsbeteende', type:'behavioral', src:'App usage + adoption', tag:'tag-usage', roles:['all','pm','designer'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'68%',lbl:'Insättning dag 1–7',trend:{d:'flat',v:''}}, aktivering:{val:'SEG_DEP',lbl:'Autogiro uppsatt',trend:{d:'up',v:'+5% YoY'}}, engagemang:{val:'84%',lbl:'Aktiva insättningar',trend:{d:'up',v:'+3%'}}, churn:{val:'38%',lbl:'Insättning 60 dgr pre-churn',trend:{d:'down',v:'−46%'}} }
-  },
-  { id:'appstore', name:'App Store betyg', type:'quant', src:'App Store & Google Play', tag:'tag-appstore', roles:['all','designer','pm','leadership'],
-    cells:{ sparbehov:{empty:true}, awareness:{val:'4.3',lbl:'Snittbetyg (600 reviews)',trend:{d:'up',v:'+0.2 vs 2024'}}, onboarding:{val:'4.5',lbl:'Betyg: onboarding-kommentarer',trend:{d:'up',v:''}}, aktivering:{empty:true}, engagemang:{val:'SEG_APP',lbl:'Löpande betyg',trend:{d:'flat',v:'iOS 4.4 / Android 4.2'}}, churn:{val:'3.1',lbl:'Betyg från churnade kunder',trend:{d:'down',v:''}} }
-  },
-  { id:'support', name:'Support & ärenden', type:'quant', src:'Supporttickets + CSAT', tag:'tag-csat', roles:['all','cx','leadership'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'12%',lbl:'Kunder med ärende i onboarding',trend:{d:'down',v:'−3% YoY'}}, aktivering:{val:'8%',lbl:'Ärenden inom 30 dgr',trend:{d:'down',v:''}}, engagemang:{val:'SEG_SUP',lbl:'Support CSAT /5',trend:{d:'flat',v:'Median lösn.tid: 8h'}}, churn:{val:'18%',lbl:'Churnkunder stötte på support',trend:{d:'up',v:'+5%'}} }
-  },
-  { id:'qualimprove', name:'Förbättringsinsikter', type:'qual', src:'Intervjuer + churn-enkäter', tag:'tag-interview', roles:['all','designer','pm','cx'],
-    cells:{ sparbehov:{empty:true}, awareness:{quote:'Svårt att jämföra sparformer utan att ringa banken.',detail:[]}, onboarding:{quote:'Förvirring kring risknivåvalet — vill förstå konsekvenserna.',detail:[]}, aktivering:{quote:'"Önskar bekräftelse att allt är rätt inställt."',detail:[]}, engagemang:{quote:'Vill ha push-notiser och bättre portföljinsikter.',detail:[]}, churn:{quote:'"Ville ha en person att prata med. Hittade ingen enkel väg dit."',detail:[]} }
-  },
-  { id:'adoption', name:'Funktionsadoption', type:'behavioral', src:'Adoption metrics', tag:'tag-usage', roles:['all','designer','pm'],
-    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'2.1',lbl:'Adopterade funktioner dag 1',trend:{d:'flat',v:'av 10 möjliga'}}, aktivering:{val:'3.8',lbl:'Funktioner månad 1',trend:{d:'up',v:''}}, engagemang:{val:'5.2',lbl:'Funktioner (median aktiv kund)',trend:{d:'up',v:'+0.4 YoY'}}, churn:{val:'2.9',lbl:'Funktioner pre-churn',trend:{d:'down',v:'−2.3 vs aktiv'}} }
-  },
+const GROUPS = [
+  {label:'Kvalitativ',  rows:['mindset','qualimpr'],  open:true},
+  {label:'Business',    rows:['aum','rev','churnscore','adoptbiz','scost'], open:true},
+  {label:'Kvantitativ', rows:['nps','csat','onb_met','retention','appstore','support','support_qual'], open:true},
+  {label:'Beteende',    rows:['sessions','deposit'],  open:true},
 ];
 
-const PHASE_KEYS = ['sparbehov','awareness','onboarding','aktivering','engagemang','churn'];
+const ECC = [
+  {emo:'Osäker men motiverad',    col:'#BA7517',q:'"Vet att jag borde spara men vet inte hur."',                 mot:'Sparbeslutet tas'},
+  {emo:'Nyfiken men överväldigad',col:'#BA7517',q:'"Hittade Lysa via podden. Lägsta avgiften jag sett."',        mot:'Lysa väljs'},
+  {emo:'Lättad och imponerad',    col:'#1D9E75',q:'"Fem minuter med BankID. Enklare än jag trodde."',            mot:'Konto öppnat'},
+  {emo:'Entusiastisk och trygg',  col:'#1D9E75',q:'"Satte igång autogiro direkt — nu sköter det sig."',          mot:'Första insättning'},
+  {emo:'Nöjd men passiv',         col:'#1D9E75',q:'"Loggar in en gång i månaden. Gillar att det sköter sig."',   mot:'Set & forget'},
+  {emo:'Besviken eller likgiltig',col:'#A32D2D',q:'"Inte missnöjd med Lysa — behövde bara pengarna."',           mot:'Utträde'},
+];
 
-/* ─────────────────────────────────────────────
+/* ════════════════════════════════════════
    STATE
-───────────────────────────────────────────── */
-let currentSeg   = 'alla';
-let currentRole  = 'all';
-let ecActivePh   = null;
-let mxActiveCol  = null;
-let ecChart      = null;
-let motDots      = [];
+════════════════════════════════════════ */
+let seg='alla',role='all',fcol=null,tpOpen=false,chart=null,mots=[];
 
-/* ─────────────────────────────────────────────
+/* ════════════════════════════════════════
    HELPERS
-───────────────────────────────────────────── */
-function emotionColor(v) {
-  if (v >= 60) return '#1D9E75';
-  if (v >= 45) return '#BA7517';
-  return '#A32D2D';
+════════════════════════════════════════ */
+const ec=v=>v>=60?'#1D9E75':v>=45?'#BA7517':'#A32D2D';
+function rv(raw){
+  if(!raw) return null;
+  const s=SEGS[seg];
+  const m={SEG_NPS:s.nps,SEG_CSAT:s.csat,SEG_OB:s.ob,SEG_RET:s.ret,SEG_CHURN:s.churn,SEG_SESS:s.sess,SEG_DEP:s.dep,SEG_APP:s.app,SEG_SUP:s.sup,SEG_AUM:s.aum,SEG_REV:s.rev,SEG_ADOPT:s.adopt,SEG_SCOST:s.scost};
+  return m[raw]!==undefined?String(m[raw]):raw;
 }
 
-function resolveVal(raw) {
-  if (!raw) return null;
-  const s = SEGS[currentSeg];
-  const map = {
-    SEG_NPS:   s.nps,
-    SEG_CSAT:  s.csat,
-    SEG_OB:    s.ob_ease ?? '–',
-    SEG_RET:   s.retention,
-    SEG_CHURN: s.churn,
-    SEG_SESS:  s.sessions,
-    SEG_DEP:   s.deposit,
-    SEG_APP:   s.apprating,
-    SEG_SUP:   s.support_csat,
-  };
-  return map[raw] !== undefined ? String(map[raw]) : raw;
-}
+/* ════════════════════════════════════════
+   CHART — defined below with persona support
+════════════════════════════════════════ */
 
-/* ─────────────────────────────────────────────
-   EMOTION CURVE
-───────────────────────────────────────────── */
-function buildEcChart() {
-  const seg   = SEGS[currentSeg];
-  const curve = seg.curve;
-  const ctx   = document.getElementById('ecCanvas').getContext('2d');
-  if (ecChart) ecChart.destroy();
-
-  const ptColors = curve.map(emotionColor);
-
-  ecChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: PHASE_NAMES,
-      datasets: [{
-        data: curve,
-        borderWidth: 2,
-        pointBackgroundColor: ptColors,
-        pointRadius: 7,
-        pointHoverRadius: 10,
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2,
-        fill: false,
-        tension: 0.42,
-        segment: {
-          borderColor: c => emotionColor((curve[c.p0DataIndex] + curve[c.p1DataIndex]) / 2),
-        }
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 450, easing: 'easeInOutQuart' },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          enabled: false,
-          external: (ctx2) => {
-            const tt = document.getElementById('ecTooltip');
-            if (ctx2.tooltip.opacity === 0) { tt.classList.remove('vis'); return; }
-            const idx = ctx2.tooltip.dataPoints?.[0]?.dataIndex ?? 0;
-            const v   = curve[idx];
-            const d   = PHASE_CARDS[idx];
-            tt.innerHTML = `<strong>${PHASE_NAMES[idx]}</strong><span>Sentiment: ${v}/100 · ${d.emotion}</span>`;
-            const cw = document.getElementById('ecChartArea').offsetWidth;
-            let x = ctx2.tooltip.caretX;
-            if (x + 190 > cw) x = x - 185;
-            tt.style.left = (x + 10) + 'px';
-            tt.style.top  = (ctx2.tooltip.caretY - 12) + 'px';
-            tt.classList.add('vis');
-          }
-        }
-      },
-      scales: {
-        y: {
-          min: 0, max: 100,
-          ticks: {
-            stepSize: 25,
-            color: '#9E9E97',
-            font: { size: 10, family: "'DM Mono', monospace" },
-            callback: v => v === 0 ? 'Negativ' : v === 50 ? 'Neutral' : v === 100 ? 'Positiv' : ''
-          },
-          grid: { color: 'rgba(0,0,0,0.04)' },
-          border: { display: false }
-        },
-        x: {
-          ticks: { display: false },
-          grid: { display: false },
-          border: { display: false }
-        }
-      },
-      onClick: (evt, els) => { if (els.length) focusEcPhase(els[0].index); }
-    }
-  });
-
-  setTimeout(placeMoTDots, 100);
-}
-
-function placeMoTDots() {
-  motDots.forEach(d => d.remove());
-  motDots = [];
-  if (!ecChart?.scales) return;
-  const area = document.getElementById('ecChartArea');
-  const curve = SEGS[currentSeg].curve;
-
-  PHASE_CARDS.forEach((ph, i) => {
-    const x = ecChart.scales.x.getPixelForValue(i);
-    const y = ecChart.scales.y.getPixelForValue(curve[i]);
-    const dot = document.createElement('div');
-    dot.className = 'ec-mot-dot';
-    dot.style.left = x + 'px';
-    dot.style.top  = y + 'px';
-    const tt = document.getElementById('ecTooltip');
-    dot.addEventListener('mouseenter', () => {
-      tt.innerHTML = `<strong>${ph.mot}</strong><span>${ph.quote}</span>`;
-      tt.style.left = (x + 14) + 'px';
-      tt.style.top  = (y - 44) + 'px';
-      tt.classList.add('vis');
+function placeMots(){
+  mots.forEach(d=>d.remove());mots=[];
+  if(!chart?.scales)return;
+  const area=document.getElementById('ecArea');
+  const curve=SEGS[seg].c;
+  const tt=document.getElementById('ecTt');
+  ECC.forEach((e,i)=>{
+    const x=chart.scales.x.getPixelForValue(i);
+    const y=chart.scales.y.getPixelForValue(curve[i]);
+    const d=document.createElement('div');
+    d.className='mot';d.style.left=x+'px';d.style.top=y+'px';
+    d.addEventListener('mouseenter',()=>{
+      const aw=document.getElementById('ecArea').offsetWidth;
+      let lx=x+14;if(lx+215>aw)lx=x-220;
+      tt.innerHTML=`<strong>${e.mot}</strong><span>${e.q}</span>`;
+      tt.style.left=lx+'px';tt.style.top=(y-46)+'px';tt.classList.add('vis');
     });
-    dot.addEventListener('mouseleave', () => tt.classList.remove('vis'));
-    dot.addEventListener('click', () => focusEcPhase(i));
-    area.appendChild(dot);
-    motDots.push(dot);
+    d.addEventListener('mouseleave',()=>tt.classList.remove('vis'));
+    d.addEventListener('click',()=>toggleCol(i));
+    area.appendChild(d);mots.push(d);
+  });
+  updateVline();
+}
+
+function updateVline(){
+  const line=document.getElementById('vline');
+  if(fcol===null||!chart?.scales){line.classList.remove('vis');return;}
+  line.style.left=chart.scales.x.getPixelForValue(fcol)+'px';
+  line.classList.add('vis');
+}
+
+/* ════════════════════════════════════════
+   EMOTION CARDS
+════════════════════════════════════════ */
+function renderCards(){
+  const row=document.getElementById('ecCards');
+  while(row.children.length>1)row.removeChild(row.lastChild);
+  ECC.forEach((e,i)=>{
+    const d=document.createElement('div');
+    d.className='ec-card'+(fcol===i?' on':'');
+    d.onclick=()=>toggleCol(i);
+    d.innerHTML=`<div class="ec-emo"><span class="epip" style="background:${e.col}"></span>${e.emo}</div><div class="ec-q">${e.q}</div><div class="ec-mot-b"><i class="ti ti-flag" style="font-size:8px"></i>${e.mot}</div>`;
+    row.appendChild(d);
   });
 }
 
-function renderEcCards() {
-  const row = document.getElementById('ecCardsRow');
-  row.innerHTML = '';
-  PHASE_CARDS.forEach((ph, i) => {
-    const seg = SEGS[currentSeg];
-    const card = document.createElement('div');
-    card.className = 'ec-card' + (ecActivePh === i ? ' focused-card' : '');
-    card.onclick = () => focusEcPhase(i);
-    card.innerHTML = `
-      <div class="ec-emotion-label">
-        <span class="emotion-pip" style="background:${ph.color}"></span>
-        ${ph.emotion}
-      </div>
-      <div class="ec-quote">${ph.quote}</div>
-      <div>
-        ${ph.metrics.map(m => `<div class="ec-m-row"><span>${m.l}</span><span class="ec-m-val">${m.v}</span></div>`).join('')}
-      </div>
-      <div class="ec-mot-label"><i class="ti ti-flag" style="font-size:9px;margin-right:3px"></i>${ph.mot}</div>
-    `;
-    row.appendChild(card);
-  });
+/* ════════════════════════════════════════
+   TOUCHPOINTS
+════════════════════════════════════════ */
+function toggleTp(){
+  tpOpen=!tpOpen;
+  document.getElementById('tpStrip').classList.toggle('open',tpOpen);
+  document.getElementById('tpIcon').classList.toggle('open',tpOpen);
+  if(tpOpen) renderTp();
 }
 
-function focusEcPhase(idx) {
-  ecActivePh = (ecActivePh === idx) ? null : idx;
-  renderEcCards();
-  document.querySelectorAll('.ec-phase-tab').forEach((el, i) => {
-    el.classList.toggle('focused', i === ecActivePh);
-  });
-  if (ecActivePh !== null) focusMxCol(ecActivePh);
-}
-
-function setEcSeg(seg, btn) {
-  currentSeg = seg;
-  document.querySelectorAll('#ecSegStrip .seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('globalSeg').value = seg;
-  buildEcChart();
-  renderEcCards();
-  renderMxBody();
-}
-
-/* ─────────────────────────────────────────────
-   MATRIX
-───────────────────────────────────────────── */
-function renderMxBody() {
-  const body = document.getElementById('mxBody');
-  body.innerHTML = '';
-
-  const groups = [
-    { label: 'Kvalitativ', rows: ['mindset','qualimprove'] },
-    { label: 'Kvantitativ', rows: ['nps','csat','onboarding','retention','appstore','support'] },
-    { label: 'Beteende', rows: ['sessions','deposit','adoption'] },
-  ];
-
-  groups.forEach(grp => {
-    const grpEl = document.createElement('div');
-    grpEl.className = 'mx-row-group';
-
-    const div = document.createElement('div');
-    div.className = 'mx-divider';
-    div.innerHTML = `<div class="mx-div-label">${grp.label}</div><div class="mx-div-line"></div>`;
-    grpEl.appendChild(div);
-
-    grp.rows.forEach(rowId => {
-      const row = MX_ROWS.find(r => r.id === rowId);
-      if (!row) return;
-      const rowEl = document.createElement('div');
-      rowEl.className = 'mx-row' + (currentRole !== 'all' && !row.roles.includes(currentRole) ? ' hidden' : '');
-
-      const pipClass = row.type === 'quant' ? 'pip-quant' : row.type === 'qual' ? 'pip-qual' : 'pip-behavioral';
-      let html = `<div class="mx-row-label">
-        <div class="mx-label-name">${row.name}</div>
-        <div class="mx-label-src"><span class="type-pip ${pipClass}"></span>${row.src}</div>
-      </div>`;
-
-      PHASE_KEYS.forEach((key, ci) => {
-        const cell = row.cells[key];
-        const colFocused = mxActiveCol === ci;
-        if (!cell || cell.empty) {
-          html += `<div class="mx-cell empty${colFocused ? ' col-focused' : ''}"></div>`;
-          return;
-        }
-        const val = resolveVal(cell.val);
-        let inner = '';
-        if (val) {
-          const tClass = cell.trend?.d === 'up' ? 'tr-up' : cell.trend?.d === 'down' ? 'tr-down' : 'tr-flat';
-          const tArrow = cell.trend?.d === 'up' ? '↑' : cell.trend?.d === 'down' ? '↓' : '→';
-          inner += `<div><div class="mx-val">${val}</div><div class="mx-lbl">${cell.lbl}</div></div>`;
-          if (cell.trend?.v) inner += `<div class="mx-trend ${tClass}">${tArrow} ${cell.trend.v}</div>`;
-        } else if (cell.quote) {
-          inner += `<div class="ec-quote" style="margin:0">${cell.quote}</div>`;
-        }
-        inner += `<span class="mx-tag ${row.tag}">${row.src.split(' ')[0]}</span>`;
-
-        const hasDetail = (cell.detail && cell.detail.length > 0) || cell.quote;
-        html += `<div class="mx-cell${colFocused ? ' col-focused' : ''}" 
-          ${hasDetail ? `onclick="openOverlay('${row.name}','${PHASE_NAMES[ci]}',${ci},${JSON.stringify(cell.detail||[]).replace(/'/g,"&#39;")},${JSON.stringify(cell.quote||'').replace(/'/g,"&#39;")})"` : ''}>
-          ${inner}
+function renderTp(){
+  const strip=document.getElementById('tpStrip');
+  // keep label cell, rebuild 6 cols
+  while(strip.children.length>1)strip.removeChild(strip.lastChild);
+  PK.forEach((key,ci)=>{
+    const col=document.createElement('div');
+    col.className='tp-col'+(fcol===ci?' con':'');
+    const items=TP[key]||[];
+    items.forEach(tp=>{
+      const el=document.createElement('div');
+      el.className='tp-item';
+      const satBad = tp.sat!=='–' && parseFloat(tp.sat)<4.0;
+      el.innerHTML=`<div class="tp-name">${tp.n}</div>
+        <div class="tp-metrics">
+          ${tp.sat!=='–'?`<span class="tp-m">Sat <span style="color:${satBad?'var(--red)':'var(--t1)'}">${tp.sat}</span></span>`:''}
+          <span class="tp-m" style="color:var(--t3)">${tp.note}</span>
         </div>`;
-      });
+      col.appendChild(el);
+    });
+    strip.appendChild(col);
+  });
+}
 
-      rowEl.innerHTML = html;
-      grpEl.appendChild(rowEl);
+/* ════════════════════════════════════════
+   MATRIX
+════════════════════════════════════════ */
+function toggleGrp(label){
+  const grp=GROUPS.find(g=>g.label===label);
+  if(grp) grp.open=!grp.open;
+  renderMx();
+}
+
+function renderMx(){
+  const body=document.getElementById('mxBody');
+  body.innerHTML='';
+  GROUPS.forEach(grp=>{
+    const visibleRows=grp.rows.filter(rid=>{
+      const r=ROWS.find(x=>x.id===rid);
+      return r&&(role==='all'||r.roles.includes(role));
+    });
+    if(!visibleRows.length) return;
+
+    // group header — clickable to collapse
+    const gh=document.createElement('div');
+    gh.className='grp-hdr';
+    gh.innerHTML=`<span class="grp-toggle${grp.open?'':' closed'}">▾</span>${grp.label}<span class="grp-line"></span><span class="grp-count">${visibleRows.length}</span>`;
+    gh.onclick=()=>toggleGrp(grp.label);
+    body.appendChild(gh);
+
+    if(!grp.open) return; // collapsed — skip rows
+
+    grp.rows.forEach(rid=>{
+      const row=ROWS.find(r=>r.id===rid);if(!row)return;
+      const hidden=role!=='all'&&!row.roles.includes(role);
+      const pip=row.t==='q'?'tq':row.t==='ql'?'tql':'tb';
+      const rowEl=document.createElement('div');
+      rowEl.className='cg mrow'+(hidden?' hide':'');
+      let h=`<div class="mlbl"><div class="mln">${row.n}</div><div class="mls"><span class="tpip ${pip}"></span>${row.src}</div></div>`;
+      PK.forEach((key,ci)=>{
+        const cell=row.cells[key];
+        const con=fcol===ci;
+        if(!cell||cell.e){h+=`<div class="mcell empty${con?' con':''}"></div>`;return;}
+        const val=rv(cell.v);
+        let inner='';
+        if(val){
+          const tc=cell.tr?.d==='up'?'cup':cell.tr?.d==='dn'?'cdn':'cfl';
+          const ta=cell.tr?.d==='up'?'↑':cell.tr?.d==='dn'?'↓':'→';
+          inner+=`<div><div class="cv">${val}</div><div class="cl">${cell.l}</div></div>`;
+          if(cell.tr?.t)inner+=`<div class="ctr ${tc}">${ta} ${cell.tr.t}</div>`;
+        } else if(cell.h){
+          // headline + supporting quote
+          inner+=`<div><div class="ch">${cell.h}</div><div class="cq">${cell.q}</div></div>`;
+          if(cell.sent){
+            const sc = cell.sent==='pos'?'sent-pos':cell.sent==='neg'?'sent-neg':'sent-neutral';
+            const si = cell.sent==='pos'?'↑':cell.sent==='neg'?'↓':'→';
+            inner+=`<span class="sent-pill ${sc}">${si} ${cell.sentlbl}</span>`;
+          }
+        } else if(cell.q){
+          inner+=`<div class="cq">${cell.q}</div>`;
+        }
+        inner+=`<span class="ctag ${row.tag}">${row.src.split(' ')[0]}</span>`;
+        const hasD=(cell.d&&cell.d.length>0)||cell.q||cell.h;
+        const ovTitle=cell.h||row.n;
+        const ovQ=cell.q||'';
+        const dEnc=hasD?`data-n="${ovTitle.replace(/"/g,'&quot;')}" data-ph="${ci}" data-d="${encodeURIComponent(JSON.stringify(cell.d||[]))}" data-q="${encodeURIComponent(ovQ)}" onclick="handleOv(this)"`:'';
+        h+=`<div class="mcell${con?' con':''}${!hasD?' empty':''}" ${dEnc}>${inner}</div>`;
+      });
+      rowEl.innerHTML=h;body.appendChild(rowEl);
+    });
+  });
+}
+
+/* ════════════════════════════════════════
+   COLUMN TOGGLE
+════════════════════════════════════════ */
+function toggleCol(i){
+  fcol=(fcol===i)?null:i;
+  document.querySelectorAll('.ph-cell').forEach((el,ci)=>el.classList.toggle('on',ci===fcol));
+  updateVline();
+  renderCards();
+  if(tpOpen)renderTp();
+  renderMx();
+}
+
+/* ════════════════════════════════════════
+   OVERLAY
+════════════════════════════════════════ */
+function handleOv(el){
+  openOv(el.dataset.n,parseInt(el.dataset.ph),JSON.parse(decodeURIComponent(el.dataset.d||'[]')),decodeURIComponent(el.dataset.q||''));
+}
+function openOv(name,phIdx,details,quote){
+  document.getElementById('ovTitle').textContent=name;
+  document.getElementById('ovPhase').textContent=`Fas ${phIdx+1} — ${PH[phIdx]}`;
+  document.getElementById('ovRows').innerHTML=(details||[]).map(d=>`<div class="ov-row"><span class="ov-lbl">${d.l}</span><span class="ov-val">${d.v}</span></div>`).join('');
+  document.getElementById('ovQt').innerHTML=quote?`<div class="ov-qt">${quote}</div>`:'';
+  document.getElementById('ovBg').classList.add('open');
+}
+function closeOv(){document.getElementById('ovBg').classList.remove('open');}
+
+/* ════════════════════════════════════════
+   INSIGHTS PANEL
+════════════════════════════════════════ */
+const SEG_LABELS={alla:'Alla kunder',bred:'Bred portfölj',hallbar:'Hållbar portfölj',ny:'Ny kund (<6 mån)',lojal:'Lojal 2+ år',risk:'Hög churn-risk',storportfolj:'Portfölj >250k SEK'};
+const ROLE_LABELS={all:'Alla roller',designer:'Designer',pm:'PM',cx:'CX',leadership:'Leadership'};
+
+function openInsights(){
+  document.getElementById('insPanel').classList.add('open');
+  document.getElementById('insSubtitle').textContent=`${SEG_LABELS[seg]} · ${ROLE_LABELS[role]}`;
+  document.getElementById('insBody').innerHTML=`<div class="ins-loading"><div class="spinner"></div><span>Analyserar data för ${SEG_LABELS[seg]}…</span></div>`;
+  setTimeout(()=>renderInsights(),1100);
+}
+function closeInsights(){document.getElementById('insPanel').classList.remove('open');}
+function handleInsClick(e){if(e.target===document.getElementById('insPanel'))closeInsights();}
+
+function renderInsights(){
+  const s=SEGS[seg];
+  const insights=buildInsights(s);
+  let html=`<p style="font-size:12px;color:var(--t2);line-height:1.6">Analysen baseras på aktuellt segment (<strong>${SEG_LABELS[seg]}</strong>) och identifierar de tre tyngst vägande problemområdena rangordnade efter kombinerad bedömning av kundpåverkan, implementeringseffort och risk.</p>`;
+  html+=`<div class="ins-section-title">Prioriterade fokusområden</div>`;
+  insights.forEach((ins,i)=>{
+    const prioClass=i===0?'prio-1':i===1?'prio-2':'prio-3';
+    const effortChip=ins.effort==='Låg'?'chip-effort-low':ins.effort==='Medel'?'chip-effort-med':'chip-effort-high';
+    const riskChip=ins.risk==='Hög'?'chip-risk-high':'chip-risk-low';
+    html+=`<div class="ins-card">
+      <div class="ins-card-head">
+        <div class="ins-prio ${prioClass}">${i+1}</div>
+        <div>
+          <div class="ins-card-title">${ins.title}</div>
+          <div class="ins-card-phase">${ins.phase}</div>
+        </div>
+      </div>
+      <div class="ins-card-body">
+        <p>${ins.problem}</p>
+        <p><strong>Rekommenderad åtgärd:</strong> ${ins.action}</p>
+        <div class="ins-chips">
+          <span class="chip ${effortChip}">Effort: ${ins.effort}</span>
+          <span class="chip ${riskChip}">Risk: ${ins.risk}</span>
+          <span class="chip chip-impact">Impact: ${ins.impact}</span>
+        </div>
+        <div class="ins-forecast">
+          <div class="ins-forecast-title">Estimerad förflyttning — 6 månader</div>
+          <div class="forecast-rows">
+            ${ins.forecast.map(f=>`<div class="frow"><span class="frow-lbl">${f.m}</span><span class="frow-delta${f.pos?'':' neg'}">${f.pos?'+':''}${f.v}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html+=`<div class="ins-section-title" style="margin-top:4px">Bevaka — inte kritiskt nu</div>`;
+  html+=`<div style="background:var(--bgs);border-radius:var(--r-md);padding:12px 14px;font-size:12px;color:var(--t2);line-height:1.7">${buildWatch(s)}</div>`;
+  document.getElementById('insBody').innerHTML=html;
+}
+
+function buildInsights(s){
+  const churnNum=parseFloat(s.churn);
+  const nps=s.nps;
+  const csat=parseFloat(s.csat);
+  const sess=parseFloat(s.sess);
+  const dep=parseFloat(s.dep);
+  const ob=parseFloat(s.ob)||4.2;
+
+  const pool=[
+    {
+      cond: churnNum>=12,
+      title:'Churn-prevention: reaktivera riskzonen',
+      phase:'Fas 5 → Fas 6 — Engagemang till Churn',
+      problem:`Nuvarande churn på ${s.churn} är det tyngst vägande problemet. Sessionsdata visar att kunder i riskzonen minskar från ${sess.toFixed(1)} till 1.8 sessioner/mån 60 dagar pre-churn — utan att Lysa intervenerar. 42% av churnade kunder uppger att de skulle kunna tänka sig återvända, vilket indikerar ett outreach-fönster som inte utnyttjas.`,
+      action:'Implementera churn-signal-trigger: när en kund minskar till <2 sessioner/mån under 4 veckor skickas en personaliserad push + mail med portföljsammandrag och enkel möjlighet att prata med en rådgivare. Kombinera med en exit-delay på 14 dagar där kunden får ett erbjudande om att pausa snarare än avsluta.',
+      effort:'Medel',risk:'Låg',impact:'Hög',
+      forecast:[{m:'Churn rate',v:`${Math.round(churnNum*0.18)}pp`,pos:false},{m:'NPS',v:`+${Math.round((nps<55?8:5))}`,pos:true},{m:'12-mån retention',v:'+3–5%',pos:true},{m:'Intäkt per kund',v:'+6%',pos:true}]
+    },
+    {
+      cond: ob<4.1 || parseFloat(s.dep||'72')<72,
+      title:'Onboarding: risknivå-friktionen kostar konvertering',
+      phase:'Fas 3 — Onboarding',
+      problem:`22% av potentiella kunder lämnar vid risknivå-steget. Kvalitativa intervjuer visar att användare inte förstår den praktiska innebörden av 80/20 aktier/räntor. Onboarding ease-score ${s.ob} antyder att det finns tydligt utrymme för förbättring — och varje förbättrad konverteringspunkt här är direkt AUM-tillväxt.`,
+      action:'Redesigna risknivå-steget med ett scenario-baserat format: "Om du investerat 100 000 kr med denna risknivå 2020–2024 hade du haft X kr och sett max nedgång på Y kr." Tre konkreta scenarion (trygg, balanserad, tillväxt) ersätter glidar-formatet. A/B-testa mot nuvarande flöde.',
+      effort:'Låg',risk:'Låg',impact:'Medel',
+      forecast:[{m:'Onboarding CVR',v:'+8–12%',pos:true},{m:'Ease score',v:'+0.4',pos:true},{m:'First deposit dag 1–7',v:'+5%',pos:true},{m:'NPS post-onboarding',v:'+6',pos:true}]
+    },
+    {
+      cond: nps<65 || csat<4.2,
+      title:'Engagemang: passiviteten döljer ökad churn-risk',
+      phase:'Fas 5 — Engagemang (aktiv användning)',
+      problem:`Median ${sess.toFixed(1)} sessioner/månad låter stabilt men maskerar ett mönster: 31% av aktiva kunder har <3 sessioner/månad och klassas som passiva. NPS på ${nps} bland aktiva kunder är starkt, men CSAT på ${csat} antyder att de funktioner som används dagligen (portföljvy, inloggning) inte levererar tillräcklig insikt. Kunder efterfrågar specifikt push-notiser och bättre jämförelsedata.`,
+      action:'Lansera "Portföljinsikter" — en månatlig push-notis med tre personaliserade datapunkter: (1) din portfölj vs globalt index, (2) beräknad portföljstorlek om 10 år vid nuvarande sparande, (3) en relevant marknadskommentar. Låg implementeringskostnad, hög retention-effekt.',
+      effort:'Låg',risk:'Låg',impact:'Medel',
+      forecast:[{m:'Aktiva sessioner/mån',v:'+1.8',pos:true},{m:'CSAT',v:'+0.3',pos:true},{m:'NPS',v:'+4',pos:true},{m:'Churn pre-signal',v:'−8%',pos:false}]
+    },
+    {
+      cond: true,
+      title:'Support: pre-churn support-cost är ett varningstecken',
+      phase:'Fas 5–6 — Engagemang till Churn',
+      problem:`Kunder som churnar har 31% högre support-kostnad de sista 60 dagarna. Det indikerar att de söker hjälp men inte hittar det de behöver — och att support-kontakten inte lyckas vända situationen. Post-churn outreach existerar inte idag (0% outreach-rate), vilket lämnar 42% potentiellt återvändande kunder utan kontakt.`,
+      action:'Inför support-escalation-trigger: om en kund med sjunkande sessioner kontaktar support, taggas ärendet som "retention-risk" och en Senior Customer Success-agent tar kontakt inom 24h med erbjudande om genomgång av portfölj. Mät NPS-förflyttning bland denna grupp.',
+      effort:'Medel',risk:'Medel',impact:'Hög',
+      forecast:[{m:'Post-support churn',v:'−15%',pos:false},{m:'Support CSAT',v:'+0.4',pos:true},{m:'Räddade kunder/mån',v:'~12',pos:true},{m:'Intäktspåverkan',v:'+4%',pos:true}]
+    },
+  ];
+  return pool.filter(p=>p.cond).slice(0,3);
+}
+
+function buildWatch(s){
+  const items=[];
+  if(parseFloat(s.app)>=4.3) items.push('<strong>App Store-betyg</strong> är starkt ('+s.app+'). Bevaka Android-rating separat — historiskt 0.2p lägre än iOS.');
+  if(parseFloat(s.ret)>=90) items.push('<strong>Retention</strong> '+s.ret+' är i god form. Risk: makrovolatilitet kan snabbt förändra bilden för churn-risk-segmentet.');
+  items.push('<strong>Hållbar vs Bred</strong>: hållbara kunder har konsekvent högre NPS och lägre churn. Fundera på om det är produkten eller kundtypen som driver skillnaden — det påverkar om man bör bredda hållbart-erbjudandet.');
+  if(!items.length) items.push('Inga akuta bevakningspunkter utöver de prioriterade fokusområdena.');
+  return items.join('<br><br>');
+}
+
+/* ════════════════════════════════════════
+   SEGMENT + ROLE
+════════════════════════════════════════ */
+function setSeg(s){seg=s;document.getElementById('gSeg').value=s;buildChart();renderCards();if(tpOpen)renderTp();renderMx();buildGapChart();}
+function setSegBtn(s,btn){document.querySelectorAll('#segPills .pb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');setSeg(s);}
+function setGlobalSeg(s){
+  const lm={alla:'Alla',hallbar:'Hållbar',ny:'Ny kund',lojal:'Lojal 2+ år',risk:'Churn-risk'};
+  document.querySelectorAll('#segPills .pb').forEach(b=>b.classList.toggle('on',b.textContent.trim()===lm[s]));
+  setSeg(s);
+}
+function setRole(r,btn){role=r;document.querySelectorAll('#rolePills .pb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderMx();}
+
+/* ════════════════════════════════════════
+   GAP CHART
+════════════════════════════════════════ */
+
+// Expectation curve: what customer hopes for at each phase (0-100)
+// Delivery curve: what Lysa actually delivers at each phase (0-100)
+// These are fixed by product reality; segment shifts delivery slightly
+
+const GAP_EXPECT = [55, 65, 80, 82, 72, 40]; // customer expectation arc
+
+const GAP_DELIVERY_BASE = {
+  alla:        [40, 60, 68, 75, 68, 22],
+  bred:        [40, 59, 67, 74, 66, 22],
+  hallbar:     [42, 63, 71, 79, 72, 20],
+  ny:          [38, 61, 65, 78, 69, 18],
+  lojal:       [44, 64, 73, 78, 76, 24],
+  risk:        [36, 52, 58, 60, 42, 18],
+  storportfolj:[40, 62, 70, 78, 70, 21],
+};
+
+// Touchpoints mapped to [phaseIndex, position 0-1 within phase, gap score -5 to +5]
+// gap < 0 = underdelivering vs expectation, gap > 0 = overdelivering
+// type: 'crit' | 'quick' | 'watch'
+const GAP_TOUCHPOINTS = [
+  // phase 0 - Sparbehov
+  {ph:0,pos:.3, name:'lysa.se landningssida',    gap:-10, type:'watch', effort:2, reward:2, desc:'Sidan är informativ men tappar besökare som söker djupare jämförelser. Enkel förbättring: lägg till ett "Jämför med din bank"-widget direkt på landningssidan.'},
+  // phase 1 - Awareness
+  {ph:1,pos:.3, name:'FAQ / Hur funkar Lysa',    gap:-14, type:'watch', effort:1, reward:2, desc:'Vanligaste frågor besvaras, men kunder vill förstå risken mer konkret. Korta videos eller interaktiva scenarion skulle bridga gapet med låg effort.'},
+  {ph:1,pos:.7, name:'App Store-sida',            gap: +8, type:'quick', effort:1, reward:3, desc:'App Store-betyg (4.3) överpresterar relativt förväntning. Utnyttja detta mer aktivt i marknadsföringen — socialt bevis som konverterar.'},
+  // phase 2 - Onboarding
+  {ph:2,pos:.25,name:'BankID-identifiering',      gap:+12, type:'quick', effort:1, reward:3, desc:'Starkaste overdelivery i hela resan. Kunder förväntar sig krångel, BankID levererar "wow". Lyfts explicit i onboarding-kommunikation för att sätta rätt ton.'},
+  {ph:2,pos:.55,name:'Risknivå-quiz',             gap:-22, type:'crit',  effort:3, reward:5, desc:'Störst negativt gap i hela resan. 22% drop-off. Kunder förstår inte konsekvensen av sin risknivå. Scenario-baserat format ("om du investerat 100k år 2020...") löser detta med medelhög effort och mycket hög reward.'},
+  {ph:2,pos:.82,name:'Portföljförslag',           gap: -8, type:'watch', effort:2, reward:3, desc:'Kunder vill förstå varför just dessa fonder. Klarare förklaring av fondvalet (index, geografisk spridning) skulle stänga gapet.'},
+  // phase 3 - Aktivering
+  {ph:3,pos:.2, name:'Första insättning',         gap:-12, type:'crit',  effort:2, reward:4, desc:'Kunden är redo att sätta in pengar men 32% gör det inte dag 1–7. Orsak: osäkerhet kring bankgiro och timing. En tydlig "Pengar på väg"-statusskärm och push-notis vid bekräftelse skulle stänga gapet.'},
+  {ph:3,pos:.55,name:'Autogiro-setup',            gap:-18, type:'crit',  effort:2, reward:5, desc:'Autogiro är Lysas starkaste retention-mekanism (kunder med autogiro churnar 40% mindre) men bara 44% sätter upp det dag 1. Flytta autogiro-steget till onboarding-flödet, inte efter.'},
+  {ph:3,pos:.85,name:'Val hållbar / bred',        gap:-10, type:'watch', effort:2, reward:2, desc:'40% väljer utan att riktigt förstå skillnaden. Kort jämförelsevy (historisk avkastning, hållbarhetspoäng) i beslutsögonblicket.'},
+  // phase 4 - Engagemang
+  {ph:4,pos:.2, name:'Logga in (Face/Touch ID)',  gap: +9, type:'quick', effort:1, reward:2, desc:'Inloggning överträffar förväntan. Säkerställ att Face ID aktiveras per default vid onboarding — inte som valfritt steg.'},
+  {ph:4,pos:.45,name:'Portföljutveckling',        gap: -5, type:'watch', effort:2, reward:3, desc:'Kunder vill jämföra med relevanta index. Enkel "din portfölj vs MSCI World"-linje i samma graf skulle ge mycket mer värde utan att öka komplexiteten.'},
+  {ph:4,pos:.68,name:'Ändra risknivå',            gap:-24, type:'crit',  effort:2, reward:4, desc:'Störst engagemangs-gap. Funktionen är dold — kunder som hittar den är redan frustrerade. Tydlig "Justera din risknivå"-länk på dashboarden, med förklaring av vad förändringen innebär i kr.'},
+  {ph:4,pos:.88,name:'Kontakta support',          gap:-16, type:'crit',  effort:3, reward:3, desc:'Kunder vill ha synkron kommunikation (chatt). Mail med 8h svarstid uppfyller inte förväntningen för en digital-first produkt. In-app chatt eller AI-assistent är en naturlig nästa investering.'},
+  // phase 5 - Churn
+  {ph:5,pos:.3, name:'Post-churn outreach',       gap:-28, type:'crit',  effort:2, reward:5, desc:'Största absoluta gapet i resan. 42% av churnade kunder är öppna för att återvända — men Lysa kontaktar ingen. En automatiserad "vi saknar dig"-sekvens (dag 30, dag 90 post-churn) med portföljsammandrag är låghängande frukt.'},
+  {ph:5,pos:.65,name:'Exit-enkät',                gap:-15, type:'watch', effort:1, reward:2, desc:'48% svarar på enkäten men ingen uppföljning sker. Stäng loopen: skicka ett "tack + vi jobbar på detta"-svar baserat på angivet churn-skäl.'},
+];
+
+// Opportunities derived from touchpoints, sorted by reward/effort ratio
+const OPPORTUNITIES = [...GAP_TOUCHPOINTS]
+  .filter(t=>t.gap<0) // only gaps, not overdeliveries
+  .map(t=>({...t, score: (t.reward/(t.effort||1))}))
+  .sort((a,b)=>b.score-a.score);
+
+let gapChart=null, selOpp=null, gapFocusPh=null, mkDots=[];
+
+/* buildGapChart and placeMarkers defined below with persona support */
+
+function selectOpp(idx){
+  selOpp=(selOpp===idx)?null:idx;
+  // re-style dots
+  mkDots.forEach((d,i)=>d.classList.toggle('sel',i===idx&&selOpp!==null));
+  renderOppList();
+}
+
+function focusGapPhase(i){
+  gapFocusPh=(gapFocusPh===i)?null:i;
+  document.querySelectorAll('.gap-ph').forEach((el,ci)=>el.classList.toggle('on',ci===gapFocusPh));
+  renderOppList();
+}
+
+function renderOppList(){
+  const list=document.getElementById('oppList');
+  let opps=OPPORTUNITIES;
+  if(gapFocusPh!==null) opps=opps.filter(o=>o.ph===gapFocusPh);
+
+  // also include quick wins (positive gaps with high reward)
+  let quickWins=GAP_TOUCHPOINTS.filter(t=>t.gap>0&&t.reward>=3).map(t=>({...t,score:t.reward/1.5}));
+  if(gapFocusPh!==null) quickWins=quickWins.filter(o=>o.ph===gapFocusPh);
+
+  const all=[...opps,...quickWins].sort((a,b)=>b.score-a.score);
+
+  if(!all.length){list.innerHTML='<div style="padding:16px;font-size:11px;color:var(--t3);text-align:center">Inga opportunities i denna fas</div>';return;}
+
+  list.innerHTML=all.map((o,i)=>{
+    const origIdx=GAP_TOUCHPOINTS.indexOf(o);
+    const isSel=selOpp===origIdx;
+    const typeLabel=o.type==='crit'?'Kritiskt gap':o.type==='quick'?'Quick win':'Bevaka';
+    const typeTag=o.type==='crit'?'tag-crit':o.type==='quick'?'tag-quick':'tag-watch';
+    const rewardPct=Math.round(o.reward/5*100);
+    const effortPct=Math.round(o.effort/5*100);
+    const rewCol=o.reward>=4?'var(--green)':o.reward>=3?'var(--amber)':'var(--t3)';
+    const effCol=o.effort<=2?'var(--green)':o.effort<=3?'var(--amber)':'var(--red)';
+    return `<div class="opp-item ${o.type}${isSel?' sel':''}" onclick="selectOpp(${origIdx})">
+      <div class="opp-tag ${typeTag}">${typeLabel}</div>
+      <div class="opp-name">${o.name}</div>
+      <div class="opp-sub">${PH[o.ph]}</div>
+      <div class="opp-bars">
+        <div class="obar"><span class="obar-lbl">Reward</span><div class="obar-track"><div class="obar-fill" style="width:${rewardPct}%;background:${rewCol}"></div></div><span class="obar-val">${o.reward}/5</span></div>
+        <div class="obar"><span class="obar-lbl">Effort</span><div class="obar-track"><div class="obar-fill" style="width:${effortPct}%;background:${effCol}"></div></div><span class="obar-val">${o.effort}/5</span></div>
+      </div>
+      <div class="opp-desc">${o.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ════════════════════════════════════════
+   PERSONAS
+════════════════════════════════════════ */
+
+const PERSONAS = [
+  {
+    id: 'delegator',
+    name: 'Delegatorn',
+    emoji: '🤝',
+    color: '#185FA5',
+    bg: '#E6F1FB',
+    tagline: 'Vill inte tänka på det — bara att det funkar',
+    attitude: 'Trygg delegator',
+    behavior: 'Passiv användare',
+    tags: ['Set & forget','Autogiro','Litar på systemet','Låg login-frekvens'],
+    desc: 'Sparar till pension eller framtida mål, vill inte aktivt förvalta. Loggar in 1–2 gånger/månad, aldrig ändrar risknivå. Värderar enkelhet och tillit framför kontroll.',
+    share: 38,
+    // curve multipliers: [expectation_delta, delivery_delta] per phase
+    // positive = shift curve up, negative = down
+    expect: [  0, -5, -8, -5,  0, -5],  // lower expectations (relaxed)
+    deliver:[-2, +2, +6, +8, +5, -2],  // Lysa overdelivers to this persona
+    nps: 71, csat: '4.4', churn: '8%', sess: '4.1',
+    moments: [
+      {ph:2, insight:'BankID-steget är perfekt — inga papper, inga val.'},
+      {ph:3, insight:'Autogiro är deal-breaker. Finns det inte, finns inte Lysa.'},
+      {ph:4, insight:'Vill INTE ha notiser om portföljrörelser. Stör "glömska".'},
+    ],
+    friction: ['Tvingad risknivå-quiz upplevs onödig — "Lysa borde veta"','Support mail när problem uppstår — vill inte ta kontakt alls'],
+    opportunity: 'Förenkla onboarding till 3 steg max. Autogiro som default, inte opt-in.',
+  },
+  {
+    id: 'kontrollist',
+    name: 'Kontrollisten',
+    emoji: '📊',
+    color: '#534AB7',
+    bg: '#EEEDFE',
+    tagline: 'Vill förstå allt — och gärna ha mer kontroll',
+    attitude: 'Engagerad analytiker',
+    behavior: 'Aktiv granskare',
+    tags: ['Hög login-frekvens','Jämför med index','Ifrågasätter fondval','Avanza-användare'],
+    desc: 'Har ofta Avanza eller Nordnet parallellt. Loggar in 3–4 gånger/vecka, vill förstå exakt vilka fonder, varför dessa, hur avgiften beräknas. Värderar transparens och djupdata.',
+    share: 22,
+    expect: [+10,+15,+18,+15,+20,+10],  // high expectations throughout
+    deliver:[-5, -2, -8,-10,-18, -5],  // Lysa underdelivers — not enough depth
+    nps: 48, csat: '3.6', churn: '21%', sess: '14.2',
+    moments: [
+      {ph:1, insight:'Avgiftssidan är bra men vill se exakt TER per fond.'},
+      {ph:2, insight:'Quiz för enkel — vill se historisk simulering.'},
+      {ph:4, insight:'"Ändra risknivå" är graven för oss. 5 minuter att hitta.'},
+    ],
+    friction: ['Ingen jämförelse mot MSCI World i appen','Kan inte se fondholdingsdetail','Support saknar teknisk djupdykning'],
+    opportunity: 'Power user-läge: djupdata, fonduppdelning, indexjämförelse. Högst churn-risk men högst AUM.',
+  },
+  {
+    id: 'malsparare',
+    name: 'Målspararen',
+    emoji: '🎯',
+    color: '#1D9E75',
+    bg: '#E1F5EE',
+    tagline: 'Sparar till något specifikt — vill se framsteg',
+    attitude: 'Motiverad och målinriktad',
+    behavior: 'Regelbunden, mål-driven',
+    tags: ['Tydligt mål','Pension/Bostad/Barn','Sparplan','Visualisering viktig'],
+    desc: 'Vet exakt vad de sparar till — ofta bostad, barns framtid eller pension vid 60. Loggar in 2–3 gånger/månad för att se om de "är på spår". Vill ha progressvisualisering och bekräftelse.',
+    share: 28,
+    expect: [+5,+8,+5,+10,+12, -8],
+    deliver:[ 0, +2, +3, +5, -5, -8],  // moderate gap in engagement (no goal tracking)
+    nps: 65, csat: '4.1', churn: '10%', sess: '9.3',
+    moments: [
+      {ph:0, insight:'"Jag vet att jag ska ha 500k till handpenning 2028."'},
+      {ph:3, insight:'Vill se en "Du är X% på väg till ditt mål"-skärm direkt.'},
+      {ph:4, insight:'Saknar mål-widget på dashboarden. Stor miss.'},
+    ],
+    friction: ['Inget mål-sparande-interface i appen','Kan inte simulera "vad händer om jag ökar till 2000/mån"','Exit-intention kopplad till köp (bostad) — inte missnöje'],
+    opportunity: 'Mål-sparande-funktion med visuell progress och "on track"-indikator. Retention-guld.',
+  },
+  {
+    id: 'orolig',
+    name: 'Den orolige',
+    emoji: '😰',
+    color: '#BA7517',
+    bg: '#FAEEDA',
+    tagline: 'Vill spara men är rädd att göra fel',
+    attitude: 'Ångestfylld nybörjare',
+    behavior: 'Osäker, behöver bekräftelse',
+    tags: ['Låg finanskunskap','Vill ha trygghet','Frågar support','Ny till sparande'],
+    desc: 'Vet att de borde spara men är rädd att välja fel, förlora pengar eller inte förstå. Kontaktar support mer än snittet, läser FAQ noggrant, behöver extra bekräftelse vid varje steg.',
+    share: 8,
+    expect: [+20,+25,+20,+18,+15,+10],  // high anxiety = high expectation gap
+    deliver:[-8, -5,-15,-12, -8, -8],
+    nps: 44, csat: '3.5', churn: '26%', sess: '6.8',
+    moments: [
+      {ph:2, insight:'Quiz gör dem mer oroliga, inte lugnare. "Valde jag rätt?"'},
+      {ph:3, insight:'Skickade 3 supportmail första veckan — "kom pengarna fram?"'},
+      {ph:4, insight:'Marknadsnedgång = paniklogga in, inte lugnt vänta.'},
+    ],
+    friction: ['Ingen tydlig bekräftelse att insättning lyckats','Marknadsnedgångar utan kommunikation skapar oro','Risk-quiz utan pedagogisk förklaring av konsekvenser'],
+    opportunity: 'Onboarding-serie med "din portfölj är trygg"-kommunikation. Proaktiv outreach vid volatilitet.',
+  },
+  {
+    id: 'hallbarhetsdriven',
+    name: 'Hållbarhetsdrivna',
+    emoji: '🌱',
+    color: '#0F6E56',
+    bg: '#d4f0e6',
+    tagline: 'Pengarna ska göra gott — inte bara växa',
+    attitude: 'Värderingsstyrd investerare',
+    behavior: 'Aktiv i hållbarhetsvalet',
+    tags: ['Hållbar portfölj','Högt NPS','Lång horisont','Ambassadör'],
+    desc: 'Väljer Lysa specifikt för hållbara fonder. Rekommenderar aktivt till vänner. Lägre churn, högre NPS. Vill ha mer info om exakt vilka bolag portföljen exkluderar och varför.',
+    share: 40, // of hållbar segment
+    expect: [+5,+10,+5, +8,+10,+5],
+    deliver:[+2, +5, +4, +6, +3,-3],  // generally good, small gap in transparency
+    nps: 74, csat: '4.4', churn: '7%', sess: '9.8',
+    moments: [
+      {ph:1, insight:'"Hållbar utan extra avgift — det sålde mig direkt."'},
+      {ph:4, insight:'Vill se hållbarhetsrapport per kvartal i appen.'},
+      {ph:5, insight:'Extremt sällan churn — men vill inte bli "tagen för given".'},
+    ],
+    friction: ['Svårt att se exakt vilka bolag som exkluderas','Ingen hållbarhetsrapport eller ESG-score per fond','Vill kunna dela sin portföljsammansättning socialt'],
+    opportunity: 'Hållbarhetsrapporten i appen + "du har undvikit X ton CO2". Ambassadör-program.',
+  },
+];
+
+let persona = null;      // null | persona id
+let personaAll = false;  // compare-all mode
+
+function initPersonaPills(){
+  const container = document.getElementById('personaPills');
+  container.innerHTML = PERSONAS.map(p=>`
+    <button class="persona-btn" id="pbtn-${p.id}" onclick="setPersona('${p.id}',this)">
+      <span class="persona-avatar" style="background:${p.bg}">${p.emoji}</span>
+      <span class="persona-name" style="color:${p.color}">${p.name}</span>
+      <span class="persona-tag">${p.share}%</span>
+    </button>
+  `).join('');
+}
+
+function resetPersonaBtns(){
+  document.querySelectorAll('.persona-btn').forEach(b=>{
+    b.classList.remove('on'); b.style.background=''; b.style.borderColor='';
+  });
+  document.getElementById('personaNoneBtn').classList.remove('on');
+  document.getElementById('personaAllBtn').classList.remove('on');
+  document.getElementById('personaAllBtn').style.background='';
+  document.getElementById('personaAllBtn').style.borderColor='var(--purple)';
+}
+
+function setPersona(id, btn){
+  persona = id; personaAll = false;
+  resetPersonaBtns();
+  if(id===null){
+    document.getElementById('personaNoneBtn').classList.add('on');
+    document.getElementById('personaStrip').classList.remove('vis');
+  } else {
+    const p = PERSONAS.find(x=>x.id===id);
+    btn.classList.add('on');
+    btn.style.background = p.bg; btn.style.borderColor = p.color;
+    const strip = document.getElementById('personaStrip');
+    strip.classList.add('vis');
+    strip.style.borderLeft = `3px solid ${p.color}`;
+    document.getElementById('pasAvatar').textContent = p.emoji;
+    document.getElementById('pasAvatar').style.background = p.bg;
+    document.getElementById('pasName').textContent = `${p.name} — ${p.tagline}`;
+    document.getElementById('pasDesc').textContent = p.desc;
+    document.getElementById('pasTags').innerHTML = p.tags.map(t=>`<span class="pas-tag">${t}</span>`).join('');
+  }
+  buildChart(); renderCards(); if(tpOpen) renderTp(); renderMx(); buildGapChart();
+}
+
+function setPersonaAll(btn){
+  persona = null; personaAll = true;
+  resetPersonaBtns();
+  document.getElementById('personaStrip').classList.remove('vis');
+  btn.classList.add('on');
+  btn.style.background = 'var(--purple-l)';
+  btn.style.borderColor = 'var(--purple)';
+  buildChart(); buildGapChart(); renderOppList();
+}
+
+function applyPersonaToSegData(baseData, p){
+  const pp = p || (persona ? PERSONAS.find(x=>x.id===persona) : null);
+  if(!pp) return baseData;
+  return baseData.map((v,i)=>Math.max(0,Math.min(100, v + (pp.deliver[i]||0))));
+}
+
+function applyPersonaToExpect(p){
+  const pp = p || (persona ? PERSONAS.find(x=>x.id===persona) : null);
+  if(!pp) return GAP_EXPECT;
+  return GAP_EXPECT.map((v,i)=>Math.max(0,Math.min(100, v + (pp.expect[i]||0))));
+}
+
+function getPersonaEmotionCurve(p){
+  const base = SEGS[seg].c;
+  const pp = p || (persona ? PERSONAS.find(x=>x.id===persona) : null);
+  if(!pp) return base;
+  return base.map((v,i)=>Math.max(0,Math.min(100, v + (pp.deliver[i]||0)*0.6)));
+}
+
+function getPersonaSegData(){
+  if(!persona) return SEGS[seg];
+  const p = PERSONAS.find(x=>x.id===persona);
+  const base = SEGS[seg];
+  return {...base, nps:p.nps, csat:String(p.csat), churn:p.churn, sess:String(p.sess)};
+}
+
+function rv(raw){
+  if(!raw) return null;
+  const s = getPersonaSegData();
+  const m={SEG_NPS:s.nps,SEG_CSAT:s.csat,SEG_OB:s.ob,SEG_RET:s.ret,SEG_CHURN:s.churn,SEG_SESS:s.sess,SEG_DEP:s.dep,SEG_APP:s.app,SEG_SUP:s.sup,SEG_AUM:s.aum,SEG_REV:s.rev,SEG_ADOPT:s.adopt,SEG_SCOST:s.scost};
+  return m[raw]!==undefined?String(m[raw]):raw;
+}
+
+/* ── EMOTION CHART (persona-aware) ── */
+function buildChart(){
+  const ctx = document.getElementById('ecCanvas').getContext('2d');
+  if(chart) chart.destroy();
+  const datasets = [];
+
+  if(personaAll){
+    // base segment curve as thin background
+    const base = SEGS[seg].c;
+    datasets.push({
+      label:'Snitt', data:base,
+      borderColor:'rgba(0,0,0,0.12)', borderWidth:1.5, borderDash:[3,3],
+      pointRadius:0, fill:false, tension:0.42
+    });
+    // one curve per persona
+    PERSONAS.forEach(p=>{
+      const curve = getPersonaEmotionCurve(p);
+      datasets.push({
+        label:p.name, data:curve,
+        borderColor:p.color, borderWidth:2,
+        pointBackgroundColor:p.color, pointBorderColor:'#fff',
+        pointBorderWidth:1.5, pointRadius:4, pointHoverRadius:7,
+        fill:false, tension:0.42
+      });
+    });
+    // custom tooltip showing all values
+    chart = new Chart(ctx,{type:'line',data:{labels:PH,datasets},options:{
+      responsive:true, maintainAspectRatio:false,
+      animation:{duration:380,easing:'easeInOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{enabled:false, external(ctx2){
+          const tt=document.getElementById('ecTt');
+          if(ctx2.tooltip.opacity===0){tt.classList.remove('vis');return;}
+          const i=ctx2.tooltip.dataPoints?.[0]?.dataIndex??0;
+          let rows = ctx2.tooltip.dataPoints
+            .filter(dp=>dp.datasetIndex>0) // skip base
+            .map(dp=>{
+              const p=PERSONAS[dp.datasetIndex-1];
+              return `<div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+                <span style="font-size:11px">${p.emoji}</span>
+                <span style="color:${p.color};font-weight:500;font-size:10px">${p.name}</span>
+                <span style="font-family:var(--fm);font-size:10px;margin-left:auto;padding-left:8px">${dp.raw}</span>
+              </div>`;
+            }).join('');
+          tt.innerHTML=`<strong>${PH[i]}</strong>${rows}`;
+          const aw=document.getElementById('ecArea').offsetWidth;
+          let x=ctx2.tooltip.caretX; if(x+220>aw) x=x-215;
+          tt.style.left=(x+10)+'px'; tt.style.top='8px';
+          tt.classList.add('vis');
+        }}
+      },
+      scales:{
+        y:{min:0,max:100,ticks:{stepSize:25,color:'#9C9C96',font:{size:10,family:"'DM Mono',monospace"},callback:v=>v===0?'Neg':v===50?'Neutral':v===100?'Pos':''},grid:{color:'rgba(0,0,0,0.04)'},border:{display:false}},
+        x:{ticks:{display:false},grid:{display:false},border:{display:false}}
+      },
+      onClick:(_,els)=>{if(els.length)toggleCol(els[0].index);}
+    }});
+    // render persona legend below emotion cards
+    renderPersonaLegend();
+    setTimeout(placeMots,80);
+    return;
+  }
+
+  // single persona or base
+  const curve = getPersonaEmotionCurve();
+  const pc = curve.map(ec);
+  if(persona){
+    datasets.push({data:SEGS[seg].c, borderColor:'rgba(0,0,0,0.09)', borderWidth:1.5, borderDash:[3,3], pointRadius:0, fill:false, tension:0.42});
+  }
+  datasets.push({data:curve, borderWidth:2.5, pointBackgroundColor:pc, pointBorderColor:'#fff', pointBorderWidth:2, pointRadius:6, pointHoverRadius:9, fill:false, tension:0.42, segment:{borderColor:c=>ec((curve[c.p0DataIndex]+curve[c.p1DataIndex])/2)}});
+  chart=new Chart(ctx,{type:'line',data:{labels:PH,datasets},options:{responsive:true,maintainAspectRatio:false,animation:{duration:380,easing:'easeInOutQuart'},plugins:{legend:{display:false},tooltip:{enabled:false,external(ctx2){
+    const tt=document.getElementById('ecTt');
+    if(ctx2.tooltip.opacity===0){tt.classList.remove('vis');return;}
+    const i=ctx2.tooltip.dataPoints?.[0]?.dataIndex??0;
+    tt.innerHTML=`<strong>${PH[i]}</strong><span>${ECC[i].emo} · ${curve[i]}/100</span>`;
+    const aw=document.getElementById('ecArea').offsetWidth;
+    let x=ctx2.tooltip.caretX;if(x+215>aw)x=x-210;
+    tt.style.left=(x+10)+'px';tt.style.top=(ctx2.tooltip.caretY-14)+'px';tt.classList.add('vis');
+  }}},scales:{y:{min:0,max:100,ticks:{stepSize:25,color:'#9C9C96',font:{size:10,family:"'DM Mono',monospace"},callback:v=>v===0?'Neg':v===50?'Neutral':v===100?'Pos':''},grid:{color:'rgba(0,0,0,0.04)'},border:{display:false}},x:{ticks:{display:false},grid:{display:false},border:{display:false}}},onClick:(_,els)=>{if(els.length)toggleCol(els[0].index);}}});
+  clearPersonaLegend();
+  setTimeout(placeMots,80);
+}
+
+function renderPersonaLegend(){
+  // inject a small colour legend row into the ec-cards strip
+  const row = document.getElementById('ecCards');
+  // remove existing legend if any
+  const existing = document.getElementById('personaAllLegend');
+  if(existing) existing.remove();
+  const leg = document.createElement('div');
+  leg.id = 'personaAllLegend';
+  leg.style.cssText='grid-column:1/-1;padding:6px 16px 8px;display:flex;gap:14px;flex-wrap:wrap;border-top:.5px solid var(--b)';
+  leg.innerHTML = PERSONAS.map(p=>`
+    <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t2);cursor:pointer" onclick="setPersona('${p.id}',document.getElementById('pbtn-${p.id}'))">
+      <span style="width:18px;height:2px;background:${p.color};border-radius:1px;display:inline-block"></span>
+      <span style="font-size:12px">${p.emoji}</span>
+      <span>${p.name}</span>
+      <span style="font-family:var(--fm);font-size:9px;color:var(--t3)">${p.share}%</span>
+    </div>
+  `).join('');
+  // append as sibling inside journey wrapper
+  document.getElementById('ecCards').after(leg);
+}
+function clearPersonaLegend(){
+  const el = document.getElementById('personaAllLegend');
+  if(el) el.remove();
+}
+
+/* ── GAP CHART (persona-aware) ── */
+function buildGapChart(){
+  const rawBase = GAP_DELIVERY_BASE[seg]||GAP_DELIVERY_BASE.alla;
+  const ctx=document.getElementById('gapCanvas').getContext('2d');
+  if(gapChart) gapChart.destroy();
+
+  if(personaAll){
+    // show all persona expectation curves + one shared delivery curve
+    const baseDelivery = rawBase;
+
+    const gapShadePlugin={id:'gapShade',beforeDraw(ch){
+      const {ctx:c,scales:{x,y}}=ch;
+      c.save();
+      PERSONAS.forEach(p=>{
+        const exp=applyPersonaToExpect(p);
+        const del=applyPersonaToSegData(rawBase, p);
+        exp.forEach((ev,i)=>{
+          if(i===exp.length-1) return;
+          const x0=x.getPixelForValue(i),x1=x.getPixelForValue(i+1);
+          const ey0=y.getPixelForValue(ev),ey1=y.getPixelForValue(exp[i+1]);
+          const dy0=y.getPixelForValue(del[i]),dy1=y.getPixelForValue(del[i+1]);
+          const avgGap=((ev-del[i])+(exp[i+1]-del[i+1]))/2;
+          const alpha=Math.min(0.09,Math.abs(avgGap)/100*0.25);
+          c.beginPath();c.moveTo(x0,ey0);c.lineTo(x1,ey1);c.lineTo(x1,dy1);c.lineTo(x0,dy0);c.closePath();
+          c.fillStyle=avgGap>0?`rgba(163,45,45,${alpha})`:`rgba(29,158,117,${alpha})`;c.fill();
+        });
+      });
+      c.restore();
+    }};
+
+    const datasets = [];
+    // per-persona expectation lines
+    PERSONAS.forEach(p=>{
+      const exp = applyPersonaToExpect(p);
+      const del = applyPersonaToSegData(rawBase, p);
+      // expectation
+      datasets.push({label:`${p.name} förväntning`, data:exp,
+        borderColor:p.color, borderWidth:2,
+        pointBackgroundColor:p.color, pointBorderColor:'#fff',
+        pointRadius:4, pointHoverRadius:6, pointBorderWidth:1.5,
+        fill:false, tension:0.42});
+      // delivery (faint dashed, same color)
+      datasets.push({label:`${p.name} leverans`, data:del,
+        borderColor:p.color, borderWidth:1.5, borderDash:[4,3],
+        pointRadius:0, fill:false, tension:0.42, opacity:0.5});
     });
 
-    body.appendChild(grpEl);
+    gapChart=new Chart(ctx,{type:'line',plugins:[gapShadePlugin],data:{labels:PH,datasets},options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:{duration:380,easing:'easeInOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{enabled:false,external(ctx2){
+        const tt=document.getElementById('gapTt');
+        if(ctx2.tooltip.opacity===0){tt.classList.remove('vis');return;}
+        const i=ctx2.tooltip.dataPoints?.[0]?.dataIndex??0;
+        // show only expectation points (even indices)
+        const rows = PERSONAS.map((p,pi)=>{
+          const expPt = ctx2.tooltip.dataPoints.find(dp=>dp.datasetIndex===pi*2);
+          const delPt = ctx2.tooltip.dataPoints.find(dp=>dp.datasetIndex===pi*2+1);
+          if(!expPt||!delPt) return '';
+          const gap = expPt.raw - delPt.raw;
+          const gapStr = gap>0?`<span style="color:#ff8888">−${gap}</span>`:`<span style="color:#6de0b5">+${Math.abs(gap)}</span>`;
+          return `<div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+            <span>${p.emoji}</span>
+            <span style="color:${p.color};font-size:10px;font-weight:500">${p.name}</span>
+            <span style="font-family:var(--fm);font-size:10px;margin-left:auto;padding-left:6px">${gapStr}</span>
+          </div>`;
+        }).join('');
+        tt.innerHTML=`<strong>${PH[i]}</strong><div style="font-size:9px;color:rgba(255,255,255,.5);margin-bottom:2px">Gap (förväntning − leverans)</div>${rows}`;
+        const aw=document.getElementById('gapArea').offsetWidth;
+        let x=ctx2.tooltip.caretX; if(x+230>aw) x=x-225;
+        tt.style.left=(x+10)+'px'; tt.style.top='8px';
+        tt.classList.add('vis');
+      }}},
+      scales:{
+        y:{min:0,max:100,ticks:{stepSize:25,color:'#9C9C96',font:{size:10,family:"'DM Mono',monospace"},callback:v=>v===0?'Låg':v===50?'Medel':v===100?'Hög':''},grid:{color:'rgba(0,0,0,0.04)'},border:{display:false}},
+        x:{ticks:{display:false},grid:{display:false},border:{display:false}}
+      }
+    }});
+    setTimeout(()=>{placeMarkers(rawBase); renderOppList(); clearPersonaMoments();},80);
+    return;
+  }
+
+  // single or no persona
+  const delivery = applyPersonaToSegData(rawBase);
+  const expect = applyPersonaToExpect();
+  const gapShadePlugin2={id:'gapShade',beforeDraw(ch){
+    const {ctx:c,scales:{x,y}}=ch;
+    c.save();
+    expect.forEach((ev,i)=>{
+      if(i===expect.length-1) return;
+      const x0=x.getPixelForValue(i),x1=x.getPixelForValue(i+1);
+      const ey0=y.getPixelForValue(ev),ey1=y.getPixelForValue(expect[i+1]);
+      const dy0=y.getPixelForValue(delivery[i]),dy1=y.getPixelForValue(delivery[i+1]);
+      const avgGap=((ev-delivery[i])+(expect[i+1]-delivery[i+1]))/2;
+      const alpha=Math.min(0.22,Math.abs(avgGap)/100*0.7);
+      c.beginPath();c.moveTo(x0,ey0);c.lineTo(x1,ey1);c.lineTo(x1,dy1);c.lineTo(x0,dy0);c.closePath();
+      c.fillStyle=avgGap>0?`rgba(163,45,45,${alpha})`:`rgba(29,158,117,${alpha})`;c.fill();
+    });
+    c.restore();
+  }};
+  const pColor = persona ? PERSONAS.find(x=>x.id===persona)?.color : '#534AB7';
+  gapChart=new Chart(ctx,{type:'line',plugins:[gapShadePlugin2],data:{labels:PH,datasets:[
+    {label:'Förväntning',data:expect,borderColor:pColor,borderWidth:2,pointBackgroundColor:pColor,pointBorderColor:'#fff',pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,fill:false,tension:0.42},
+    {label:'Leverans',data:delivery,borderColor:'#1D9E75',borderWidth:2,borderDash:[5,4],pointBackgroundColor:'#1D9E75',pointBorderColor:'#fff',pointRadius:5,pointHoverRadius:7,pointBorderWidth:2,fill:false,tension:0.42}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:380,easing:'easeInOutQuart'},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{
+    y:{min:0,max:100,ticks:{stepSize:25,color:'#9C9C96',font:{size:10,family:"'DM Mono',monospace"},callback:v=>v===0?'Låg':v===50?'Medel':v===100?'Hög':''},grid:{color:'rgba(0,0,0,0.04)'},border:{display:false}},
+    x:{ticks:{display:false},grid:{display:false},border:{display:false}}
+  }}});
+  setTimeout(()=>{
+    placeMarkers(delivery);
+    if(persona){ renderPersonaMoments(PERSONAS.find(x=>x.id===persona), delivery); }
+    else { clearPersonaMoments(); }
+    renderOppList();
+  },80);
+}
+
+function clearPersonaMoments(){
+  document.querySelectorAll('.persona-moment-dot').forEach(d=>d.remove());
+}
+
+function renderPersonaMoments(p, delivery){
+  clearPersonaMoments();
+  if(!gapChart?.scales||!p?.moments) return;
+  const area=document.getElementById('gapArea');
+  const xScale=gapChart.scales.x, yScale=gapChart.scales.y;
+  const chartLeft=xScale.getPixelForValue(0), chartRight=xScale.getPixelForValue(5);
+  const colW=(chartRight-chartLeft)/5;
+  const tt=document.getElementById('gapTt');
+  p.moments.forEach((m,i)=>{
+    const x=chartLeft+m.ph*colW+0.5*colW;
+    const y=yScale.getPixelForValue(delivery[m.ph]);
+    const d=document.createElement('div');
+    d.className='persona-moment-dot';
+    d.style.cssText=`position:absolute;left:${x}px;top:${y-24}px;transform:translateX(-50%);z-index:8;cursor:pointer`;
+    d.innerHTML=`<div style="background:${p.color};color:#fff;border-radius:12px;padding:2px 7px;font-size:9px;font-family:var(--fm);white-space:nowrap">${p.emoji} ${i+1}</div>`;
+    d.addEventListener('mouseenter',()=>{
+      const aw=area.offsetWidth; let lx=x+14; if(lx+215>aw) lx=x-220;
+      tt.innerHTML=`<strong>${p.name} — ${PH[m.ph]}</strong><span>${m.insight}</span>`;
+      tt.style.left=lx+'px'; tt.style.top=(y-50)+'px'; tt.classList.add('vis');
+    });
+    d.addEventListener('mouseleave',()=>tt.classList.remove('vis'));
+    area.appendChild(d);
   });
-
-  highlightMxCols();
 }
 
-function focusMxCol(idx) {
-  mxActiveCol = (mxActiveCol === idx) ? null : idx;
-  renderMxBody();
-  document.querySelectorAll('.mx-ph').forEach((el, i) => {
-    el.classList.toggle('active-col', i === mxActiveCol);
-  });
+/* ════════════════════════════════════════
+   NL ANALYSIS ENGINE
+════════════════════════════════════════ */
+function setNLQuery(el){
+  document.getElementById('nlInput').value = el.textContent;
+  runNL();
 }
 
-function highlightMxCols() {
-  if (mxActiveCol === null) return;
-  document.querySelectorAll('.mx-cell').forEach((cell, i) => {
-    const col = i % 6;
-  });
+function clearNL(){
+  document.getElementById('nlResult').classList.remove('vis');
+  document.getElementById('nlInput').value = '';
 }
 
-function setRole(role, btn) {
-  currentRole = role;
-  document.querySelectorAll('.role-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderMxBody();
+function buildDataContext(){
+  const s = SEGS[seg];
+  const p = persona ? PERSONAS.find(x=>x.id===persona) : null;
+  return `
+AKTUELLT SEGMENT: ${seg} (${document.getElementById('gSeg').options[document.getElementById('gSeg').selectedIndex].text})
+AKTIV PERSONA: ${p ? p.name + ' — ' + p.tagline : 'Ingen (alla kunder)'}
+
+NYCKELMETRICS (aktuellt segment/persona):
+- NPS: ${p ? p.nps : s.nps}
+- CSAT: ${p ? p.csat : s.csat}/5
+- 12-mån retention: ${s.ret}
+- Churn rate: ${p ? p.churn : s.churn}
+- Appsessioner/mån: ${p ? p.sess : s.sess}
+- AUM per kund: ${s.aum} SEK
+- Intäkt/år: ${s.rev} SEK
+- Adoption index: ${s.adopt}/10
+- Support cost index: ${s.scost}
+
+KUNDRESEFASER: Sparbehov → Awareness → Onboarding → Aktivering → Engagemang → Churn
+
+EMOTIONSKURVA (sentiment 0-100 per fas):
+- Sparbehov: ${s.c[0]}
+- Awareness: ${s.c[1]}
+- Onboarding: ${s.c[2]}
+- Aktivering: ${s.c[3]}
+- Engagemang: ${s.c[4]}
+- Churn: ${s.c[5]}
+
+GAP-ANALYS (förväntning minus leverans, negativt = underleverar):
+- Risknivå-quiz onboarding: −22 (kritiskt)
+- Ändra risknivå i app: −24 (kritiskt)
+- Post-churn outreach: −28 (kritiskt)
+- Autogiro-setup: −18 (kritiskt)
+- Första insättning: −12 (kritiskt)
+- BankID-identifiering: +12 (överlevererar)
+- App Store-sida: +8 (överlevererar)
+
+PERSONAS (beteende + attityd):
+- Delegatorn (38%): Set & forget, passiv, autogiro-driven. NPS 71, churn 8%
+- Kontrollisten (22%): Aktiv analytiker, parallell Avanza-användare. NPS 48, churn 21%
+- Målspararen (28%): Mål-driven, vill se progress. NPS 65, churn 10%
+- Den orolige (8%): Ångestfylld nybörjare, hög support-kontakt. NPS 44, churn 26%
+- Hållbarhetsdrivna (40% av hållbar): Värderingsstyrd, ambassadör. NPS 74, churn 7%
+
+SUPPORT-ÄRENDEN (fritext per fas):
+- Onboarding: BankID-fel (31%) + Risknivå-osäkerhet (29%), sentiment 44% neg
+- Aktivering: "Var är mina pengar?" timing-frågor, sentiment 52% neg
+- Engagemang: Skatt (28%) + Riskändring (24%) + Uttag (18%), CSAT 4.0
+- Churn: Livsförändring (42%) + Konkurrent (28%), 0% post-churn outreach
+
+TOUCHPOINTS MED LÅG SAT:
+- KYC-formulär: 3.5/5
+- Risknivå-quiz: 3.8/5
+- Ändra risknivå (engagemang): 3.4/5
+- Val hållbar/bred: 3.7/5
+`.trim();
 }
 
-function setGlobalSeg(seg) {
-  currentSeg = seg;
-  document.querySelectorAll('#ecSegStrip .seg-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.trim().toLowerCase().replace(' ','') === seg ||
-      (seg === 'alla' && b.textContent.trim() === 'Alla') ||
-      (seg === 'hallbar' && b.textContent.trim() === 'Hållbar') ||
-      (seg === 'ny' && b.textContent.trim() === 'Ny kund') ||
-      (seg === 'lojal' && b.textContent.trim() === 'Lojal 2+ år') ||
-      (seg === 'risk' && b.textContent.trim() === 'Churn-risk')
-    );
-  });
-  buildEcChart();
-  renderEcCards();
-  renderMxBody();
+async function runNL(){
+  const query = document.getElementById('nlInput').value.trim();
+  if(!query) return;
+
+  const btn = document.getElementById('nlSendBtn');
+  const result = document.getElementById('nlResult');
+  const analysis = document.getElementById('nlAnalysis');
+  const statsRow = document.getElementById('nlStatsRow');
+
+  btn.disabled = true;
+  btn.innerHTML = '<div class="nl-spinner"></div> Analyserar…';
+  result.classList.add('vis');
+  document.getElementById('nlResultQ').textContent = '→ ' + query;
+  statsRow.innerHTML = '';
+  analysis.innerHTML = '<div class="nl-loading"><div class="nl-spinner"></div>Claude analyserar datan…</div>';
+
+  const systemPrompt = `Du är en senior produkt- och kundanalytiker för Lysa, en svensk fondrobot.
+Du har tillgång till syntetisk kunddata och ska ge konkreta, datadrivna svar på svenska.
+Svara alltid med:
+1. En rubrik som sammanfattar svaret (max 10 ord)
+2. 2-4 nyckeltal som JSON i formatet: STATS:[{"v":"62","l":"NPS median"},{"v":"13%","l":"Churn rate"}]
+3. En analys på 150-250 ord med konkreta insikter och rekommendationer
+Håll ett professionellt men direkt tonläge. Fokusera på actionabla insikter.`;
+
+  const userPrompt = `KONTEXT:\n${buildDataContext()}\n\nFRÅGA: ${query}`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{role: 'user', content: userPrompt}]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content?.[0]?.text || 'Inget svar.';
+
+    // Extract STATS json
+    const statsMatch = text.match(/STATS:\[([^\]]+)\]/);
+    let statsHTML = '';
+    let cleanText = text.replace(/STATS:\[[^\]]+\]/,'').trim();
+
+    if(statsMatch){
+      try{
+        const stats = JSON.parse('['+statsMatch[1]+']');
+        statsHTML = stats.map(s=>`<div class="nl-stat"><div class="nl-stat-v">${s.v}</div><div class="nl-stat-l">${s.l}</div></div>`).join('');
+      }catch(e){}
+    }
+
+    statsRow.innerHTML = statsHTML;
+    // Format text nicely — bold **text**
+    analysis.innerHTML = cleanText.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+
+  } catch(e) {
+    analysis.innerHTML = '<span style="color:var(--red)">Kunde inte nå Claude API. Kontrollera att du kör filen via en server med CORS-stöd, eller via Claude.ai artifacts.</span>';
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="ti ti-arrow-right"></i> Analysera';
 }
 
-/* ─────────────────────────────────────────────
-   OVERLAY
-───────────────────────────────────────────── */
-function openOverlay(title, phase, phaseIdx, details, quote) {
-  document.getElementById('ovTitle').textContent = title;
-  document.getElementById('ovPhase').textContent = `Fas ${phaseIdx+1} — ${phase}`;
-  document.getElementById('ovStats').innerHTML = (details||[]).map(d =>
-    `<div class="ov-stat"><span class="ov-stat-lbl">${d.l}</span><span class="ov-stat-val">${d.v}</span></div>`
-  ).join('');
-  document.getElementById('ovQuotes').innerHTML = quote
-    ? `<div class="ov-quote">${quote}</div>` : '';
-  document.getElementById('overlayBg').classList.add('open');
-}
-function closeOverlay() {
-  document.getElementById('overlayBg').classList.remove('open');
-}
-
-/* ─────────────────────────────────────────────
-   NAV SCROLL SPY
-───────────────────────────────────────────── */
-const navPills = document.querySelectorAll('.nav-pill');
-const sections = ['emotion','matrix'].map(id => document.getElementById(id));
-window.addEventListener('scroll', () => {
-  let active = 0;
-  sections.forEach((s, i) => {
-    if (s && s.getBoundingClientRect().top < 120) active = i;
-  });
-  navPills.forEach((p, i) => p.classList.toggle('active', i === active));
-}, { passive: true });
-
-/* ─────────────────────────────────────────────
+/* ════════════════════════════════════════
    INIT
-───────────────────────────────────────────── */
-window.addEventListener('load', () => {
-  buildEcChart();
-  renderEcCards();
-  renderMxBody();
+════════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  initPersonaPills();
+  buildChart(); renderCards(); renderMx(); buildGapChart();
 });
+
 </script>
 </body>
 </html>
