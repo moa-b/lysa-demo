@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lysa — Kundreseöversikt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:       #1D9E75;
+  --green-light: #E1F5EE;
+  --green-mid:   #5DCAA5;
+  --green-dark:  #0F6E56;
+  --purple:      #534AB7;
+  --blue:        #185FA5;
+  --amber:       #BA7517;
+  --red:         #A32D2D;
+
+  --bg:          #F7F6F2;
+  --bg-card:     #FFFFFF;
+  --bg-surface:  #F0EEE8;
+  --text-primary:   #1A1A18;
+  --text-secondary: #6B6B65;
+  --text-tertiary:  #9E9E97;
+  --border:      rgba(0,0,0,0.09);
+  --border-hover: rgba(0,0,0,0.18);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,246,242,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.nav-wordmark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+.nav-tag {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-pills {
+  display: flex;
+  gap: 4px;
+}
+.nav-pill {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 0.5px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.nav-pill:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.nav-pill.active {
+  background: var(--text-primary);
+  color: var(--bg);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-seg-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.nav-seg-select {
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--border-hover);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 48px 32px 36px;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--green);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+.hero h1 em {
+  color: var(--green);
+  font-style: italic;
+}
+.hero p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 0.5px solid var(--border);
+}
+.hero-stat-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 0 32px 48px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.section-line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── EMOTION CURVE ── */
+.ec-wrap {
+  padding: 24px 28px 20px;
+}
+.ec-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ec-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.ec-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+.seg-strip {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border-hover);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.13s;
+}
+.seg-btn:hover { background: var(--bg-surface); }
+.seg-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-card);
+  border-color: var(--text-primary);
+}
+
+.ec-chart-area {
+  position: relative;
+  height: 220px;
+  margin-bottom: 4px;
+}
+.ec-chart-area canvas { width: 100% !important; height: 100% !important; }
+
+.ec-mot-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--purple);
+  border: 2px solid var(--bg-card);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.15s;
+  z-index: 5;
+}
+.ec-mot-dot:hover { transform: translate(-50%, -50%) scale(1.6); }
+
+.ec-phases-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin: 4px 0 12px;
+}
+.ec-phase-tab {
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s;
+  border: 0.5px solid transparent;
+}
+.ec-phase-tab:hover { background: var(--bg-surface); }
+.ec-phase-tab.focused {
+  background: var(--bg-surface);
+  border-color: var(--border-hover);
+}
+.ec-phase-num {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  display: block;
+}
+.ec-phase-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  margin-top: 1px;
+}
+
+.ec-cards-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.ec-card {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: border-color 0.13s, background 0.13s;
+  background: var(--bg-card);
+}
+.ec-card:hover { border-color: var(--border-hover); }
+.ec-card.focused-card {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+.ec-emotion-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+.emotion-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ec-quote {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.45;
+  border-left: 1.5px solid var(--border-hover);
+  padding-left: 6px;
+  margin-bottom: 6px;
+}
+.ec-m-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  padding: 2px 0;
+}
+.ec-m-val {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.ec-mot-label {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--purple);
+  margin-top: 5px;
+}
+
+.ec-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--border);
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.leg-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ec-tooltip-box {
+  position: absolute;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 11px;
+  max-width: 180px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 20;
+  box-shadow: var(--shadow-md);
+  line-height: 1.5;
+}
+.ec-tooltip-box.vis { opacity: 1; }
+.ec-tooltip-box strong {
+  font-weight: 500;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-primary);
+}
+.ec-tooltip-box span { color: var(--text-secondary); }
+
+/* ── MATRIX ── */
+.mx-wrap { padding: 0; overflow-x: auto; }
+
+.mx-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 0.5px solid var(--border);
+}
+.mx-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+.role-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.role-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border-hover);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.13s;
+}
+.role-pill.active {
+  background: var(--text-primary);
+  color: var(--bg-card);
+  border-color: var(--text-primary);
+}
+
+.mx-phase-header {
+  display: grid;
+  grid-template-columns: 170px repeat(6, 1fr);
+  gap: 0;
+  padding: 0 24px;
+  border-bottom: 0.5px solid var(--border);
+}
+.mx-ph-spacer { padding: 14px 0; }
+.mx-ph {
+  padding: 12px 10px;
+  border-left: 0.5px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.mx-ph:hover { background: var(--bg-surface); }
+.mx-ph.active-col { background: var(--bg-surface); }
+.mx-ph-num {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+}
+.mx-ph-name { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.mx-ph-sub { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+
+.mx-row-group { padding: 0 24px; }
+.mx-divider {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+  padding: 10px 0 4px;
+  gap: 10px;
+}
+.mx-div-label {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  padding-right: 10px;
+  border-right: 0.5px solid var(--border);
+}
+.mx-div-line { height: 0.5px; background: var(--border); }
+
+.mx-row {
+  display: grid;
+  grid-template-columns: 170px repeat(6, 1fr);
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.1s;
+}
+.mx-row:last-child { border-bottom: none; }
+.mx-row.hidden { display: none; }
+.mx-row:hover { background: rgba(0,0,0,0.015); }
+
+.mx-row-label {
+  padding: 10px 12px 10px 0;
+  border-right: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.mx-label-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.mx-label-src {
+  font-size: 9px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+}
+.type-pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pip-quant { background: var(--green); }
+.pip-qual  { background: var(--purple); }
+.pip-behavioral { background: var(--amber); }
+
+.mx-cell {
+  border-left: 0.5px solid var(--border);
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background 0.12s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 68px;
+  position: relative;
+}
+.mx-cell:hover { background: var(--bg-surface); }
+.mx-cell.empty {
+  cursor: default;
+  background: transparent !important;
+}
+.mx-cell.col-focused { background: rgba(29,158,117,0.04); }
+
+.mx-val {
+  font-size: 17px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1;
+}
+.mx-lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+.mx-trend {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  margin-top: 5px;
+}
+.tr-up   { color: var(--green); }
+.tr-down { color: var(--red); }
+.tr-flat { color: var(--text-tertiary); }
+.mx-quote {
+  font-size: 10px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  border-left: 1.5px solid var(--border-hover);
+  padding-left: 6px;
+  margin-top: 2px;
+}
+.mx-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  padding: 2px 5px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
+.tag-nps      { background: #EEEDFE; color: #3C3489; }
+.tag-csat     { background: #E1F5EE; color: #085041; }
+.tag-interview{ background: #FAEEDA; color: #633806; }
+.tag-survey   { background: #E6F1FB; color: #0C447C; }
+.tag-usage    { background: #FAECE7; color: #712B13; }
+.tag-appstore { background: #EAF3DE; color: #27500A; }
+
+/* ── DETAIL OVERLAY ── */
+.overlay-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.overlay-bg.open { display: flex; }
+.overlay-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.ov-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  background: var(--bg-surface);
+  border: none;
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 16px;
+  transition: background 0.12s;
+}
+.ov-close:hover { background: var(--border); }
+.ov-title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+.ov-phase { font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.04em; }
+.ov-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 12px;
+}
+.ov-stat:last-child { border-bottom: none; }
+.ov-stat-lbl { color: var(--text-secondary); }
+.ov-stat-val { font-weight: 500; font-family: var(--font-mono); }
+.ov-quote-wrap { margin-top: 14px; }
+.ov-quote {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  border-left: 2px solid var(--border-hover);
+  padding-left: 10px;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 32px;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.foot-left {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+.foot-right {
+  display: flex;
+  gap: 16px;
+}
+.foot-tag {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+}
+
+/* ── UTILITY ── */
+.mt-24 { margin-top: 24px; }
+.mx-auto { margin: 0 auto; }
+.page-wrap { max-width: 1200px; margin: 0 auto; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fadeIn 0.4s ease both; }
+.fade-in-2 { animation: fadeIn 0.4s 0.1s ease both; }
+.fade-in-3 { animation: fadeIn 0.4s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-wordmark">Lysa</span>
+    <span class="nav-tag">Customer Intelligence</span>
+  </div>
+  <div class="nav-pills">
+    <a href="#emotion" class="nav-pill active">Emotionskurva</a>
+    <a href="#matrix" class="nav-pill">Kundresematris</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-seg-label">Segment</span>
+    <select class="nav-seg-select" id="globalSeg" onchange="setGlobalSeg(this.value)">
+      <option value="alla">Alla kunder</option>
+      <option value="bred">Bred portfölj</option>
+      <option value="hallbar">Hållbar portfölj</option>
+      <option value="ny">Ny kund &lt;6 mån</option>
+      <option value="lojal">Lojal 2+ år</option>
+      <option value="risk">Hög churn-risk</option>
+      <option value="storportfolj">Portfölj &gt;250k SEK</option>
+    </select>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+<!-- HERO -->
+<div class="hero fade-in">
+  <div class="hero-eyebrow">Kundreseöversikt · Demo</div>
+  <h1>Kundens resa med <em>Lysa</em><br>— från tankesätt till exit</h1>
+  <p>Kvalitativa och kvantitativa signaler längs hela kundresan, integrerade i ett verktyg. Baserat på 1 500 kunder, 80 djupintervjuer och 151 000 datapunkter.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-val">1 500</div>
+      <div class="hero-stat-label">Kunder</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">62</div>
+      <div class="hero-stat-label">NPS (median)</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">87%</div>
+      <div class="hero-stat-label">12-mån retention</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">80</div>
+      <div class="hero-stat-label">Djupintervjuer</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">4.3</div>
+      <div class="hero-stat-label">App Store betyg</div>
+    </div>
+  </div>
+</div>
+
+<!-- EMOTION CURVE -->
+<div class="section fade-in-2" id="emotion">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Emotionskurva — kundens upplevda känsla längs resan</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="ec-wrap">
+      <div class="ec-topbar">
+        <div>
+          <div class="ec-title">Sentiment per fas (0 = negativt, 100 = positivt)</div>
+          <div class="ec-sub">Baserat på 80 djupintervjuer + 15 901 NPS-svar · Lila prickar = moments of truth</div>
+        </div>
+        <div class="seg-strip" id="ecSegStrip">
+          <button class="seg-btn active" onclick="setEcSeg('alla',this)">Alla</button>
+          <button class="seg-btn" onclick="setEcSeg('hallbar',this)">Hållbar</button>
+          <button class="seg-btn" onclick="setEcSeg('ny',this)">Ny kund</button>
+          <button class="seg-btn" onclick="setEcSeg('lojal',this)">Lojal 2+ år</button>
+          <button class="seg-btn" onclick="setEcSeg('risk',this)">Churn-risk</button>
+        </div>
+      </div>
+
+      <div class="ec-chart-area" id="ecChartArea">
+        <canvas id="ecCanvas" aria-label="Emotionskurva längs kundresan">Emotionskurva för Lysas kundresa med sentiment per fas.</canvas>
+        <div class="ec-tooltip-box" id="ecTooltip"></div>
+      </div>
+
+      <div class="ec-phases-row" id="ecPhasesRow">
+        <div class="ec-phase-tab" onclick="focusEcPhase(0)"><span class="ec-phase-num">01</span><span class="ec-phase-name">Sparbehov</span></div>
+        <div class="ec-phase-tab" onclick="focusEcPhase(1)"><span class="ec-phase-num">02</span><span class="ec-phase-name">Awareness</span></div>
+        <div class="ec-phase-tab" onclick="focusEcPhase(2)"><span class="ec-phase-num">03</span><span class="ec-phase-name">Onboarding</span></div>
+        <div class="ec-phase-tab" onclick="focusEcPhase(3)"><span class="ec-phase-num">04</span><span class="ec-phase-name">Aktivering</span></div>
+        <div class="ec-phase-tab" onclick="focusEcPhase(4)"><span class="ec-phase-num">05</span><span class="ec-phase-name">Engagemang</span></div>
+        <div class="ec-phase-tab" onclick="focusEcPhase(5)"><span class="ec-phase-num">06</span><span class="ec-phase-name">Churn</span></div>
+      </div>
+
+      <div class="ec-cards-row" id="ecCardsRow"></div>
+
+      <div class="ec-legend">
+        <div class="leg-item"><span class="leg-pip" style="background:var(--green)"></span>Positiv</div>
+        <div class="leg-item"><span class="leg-pip" style="background:var(--amber)"></span>Ambivalent</div>
+        <div class="leg-item"><span class="leg-pip" style="background:var(--red)"></span>Negativ</div>
+        <div class="leg-item"><span class="leg-pip" style="background:var(--purple);outline:2px solid var(--bg-card);outline-offset:-2px"></span>Moment of truth</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MATRIX -->
+<div class="section mt-24 fade-in-3" id="matrix">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Kundresematris — kopplade metrics per fas</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="mx-controls">
+      <div class="mx-title">Kvalitativa + kvantitativa metrics · klicka en cell för detaljer</div>
+      <div class="role-pills">
+        <button class="role-pill active" onclick="setRole('all',this)">Alla</button>
+        <button class="role-pill" onclick="setRole('designer',this)">Designer</button>
+        <button class="role-pill" onclick="setRole('pm',this)">PM</button>
+        <button class="role-pill" onclick="setRole('cx',this)">CX</button>
+        <button class="role-pill" onclick="setRole('leadership',this)">Leadership</button>
+      </div>
+    </div>
+
+    <div class="mx-phase-header" id="mxPhaseHeader">
+      <div class="mx-ph-spacer"></div>
+      <div class="mx-ph" onclick="focusMxCol(0)">
+        <div class="mx-ph-num">01</div>
+        <div class="mx-ph-name">Sparbehov</div>
+        <div class="mx-ph-sub">Utanför Lysa</div>
+      </div>
+      <div class="mx-ph" onclick="focusMxCol(1)">
+        <div class="mx-ph-num">02</div>
+        <div class="mx-ph-name">Awareness</div>
+        <div class="mx-ph-sub">Kanaler & val</div>
+      </div>
+      <div class="mx-ph" onclick="focusMxCol(2)">
+        <div class="mx-ph-num">03</div>
+        <div class="mx-ph-name">Onboarding</div>
+        <div class="mx-ph-sub">Bli kund</div>
+      </div>
+      <div class="mx-ph" onclick="focusMxCol(3)">
+        <div class="mx-ph-num">04</div>
+        <div class="mx-ph-name">Aktivering</div>
+        <div class="mx-ph-sub">First value</div>
+      </div>
+      <div class="mx-ph" onclick="focusMxCol(4)">
+        <div class="mx-ph-num">05</div>
+        <div class="mx-ph-name">Engagemang</div>
+        <div class="mx-ph-sub">Aktiv användning</div>
+      </div>
+      <div class="mx-ph" onclick="focusMxCol(5)">
+        <div class="mx-ph-num">06</div>
+        <div class="mx-ph-name">Churn</div>
+        <div class="mx-ph-sub">Risk & exit</div>
+      </div>
+    </div>
+
+    <div id="mxBody"></div>
+  </div>
+</div>
+
+</div><!-- end page-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-left">Lysa Customer Intelligence · Syntetisk demo · Genererad 2026-05-19</div>
+  <div class="foot-right">
+    <span class="foot-tag">1 500 kunder</span>
+    <span class="foot-tag">151 000 datapunkter</span>
+    <span class="foot-tag">80 intervjuer</span>
+  </div>
+</footer>
+
+<!-- DETAIL OVERLAY -->
+<div class="overlay-bg" id="overlayBg" onclick="closeOverlay()">
+  <div class="overlay-card" onclick="event.stopPropagation()">
+    <button class="ov-close" onclick="closeOverlay()"><i class="ti ti-x"></i></button>
+    <div class="ov-title" id="ovTitle"></div>
+    <div class="ov-phase" id="ovPhase"></div>
+    <div id="ovStats"></div>
+    <div class="ov-quote-wrap" id="ovQuotes"></div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   DATA
+───────────────────────────────────────────── */
+const PHASE_NAMES = ['Sparbehov','Awareness','Onboarding','Aktivering','Engagemang','Churn'];
+
+const SEGS = {
+  alla:        { curve: [38,42,72,78,65,20], nps:62, csat:'4.1', ob_ease:'4.2', retention:'87%', churn:'13%', sessions:'8.2', deposit:'72%', apprating:'4.3', support_csat:'4.0' },
+  bred:        { curve: [38,41,71,77,63,20], nps:60, csat:'4.0', ob_ease:'4.3', retention:'88%', churn:'12%', sessions:'7.9', deposit:'70%', apprating:'4.2', support_csat:'3.9' },
+  hallbar:     { curve: [42,50,78,84,72,18], nps:67, csat:'4.3', ob_ease:'4.1', retention:'91%', churn:'9%',  sessions:'9.1', deposit:'76%', apprating:'4.5', support_csat:'4.2' },
+  ny:          { curve: [35,44,68,82,70,14], nps:58, csat:'4.2', ob_ease:'4.2', retention:'92%', churn:'8%',  sessions:'11.4',deposit:'68%', apprating:'4.4', support_csat:'4.1' },
+  lojal:       { curve: [45,48,76,80,78,22], nps:71, csat:'4.4', ob_ease:null,  retention:'96%', churn:'4%',  sessions:'6.1', deposit:'84%', apprating:'4.6', support_csat:'4.3' },
+  risk:        { curve: [30,36,55,52,30,18], nps:41, csat:'3.2', ob_ease:null,  retention:'61%', churn:'39%', sessions:'2.1', deposit:'38%', apprating:'3.1', support_csat:'3.2' },
+  storportfolj:{ curve: [40,45,74,80,68,19], nps:74, csat:'4.5', ob_ease:'4.0', retention:'94%', churn:'6%',  sessions:'7.8', deposit:'88%', apprating:'4.4', support_csat:'4.3' },
+};
+
+const PHASE_CARDS = [
+  { emotion:'Osäker men motiverad',    color:'#BA7517', quote:'"Vet att jag borde spara men vet inte hur."',           metrics:[{l:'Primärt mål',v:'Pension/Bostad'},{l:'Känsla',v:'Ambivalent'}],         mot:'Sparbeslutet tas' },
+  { emotion:'Nyfiken men överväldigad',color:'#BA7517', quote:'"Hittade Lysa via podden. Lägsta avgiften jag sett."', metrics:[{l:'Referral',v:'Blogg/Podcast 38%'},{l:'Tid till beslut',v:'8 dgr'}],      mot:'Lysa väljs' },
+  { emotion:'Lättad och imponerad',    color:'#1D9E75', quote:'"Fem minuter med BankID. Enklare än väntat."',          metrics:[{l:'Ease score',v:'4.2/5'},{l:'Median tid',v:'8 min'}],                     mot:'Konto öppnat' },
+  { emotion:'Entusiastisk och trygg',  color:'#1D9E75', quote:'"Satte igång autogiro direkt — nu sköter det sig."',   metrics:[{l:'First deposit',v:'68% dag 1–7'},{l:'Autogiro dag 1',v:'44%'}],           mot:'Första insättning' },
+  { emotion:'Nöjd men passiv',         color:'#1D9E75', quote:'"Loggar in en gång i månaden. Gillar att det sköter sig självt."', metrics:[{l:'NPS',v:'62'},{l:'Sessioner/mån',v:'8.2'}],      mot:'Set & forget' },
+  { emotion:'Besviken eller likgiltig',color:'#A32D2D', quote:'"Inte missnöjd med Lysa — behövde bara pengarna."',    metrics:[{l:'Exit CSAT',v:'3.2/5'},{l:'Skulle återvända',v:'42%'}],                  mot:'Utträde' },
+];
+
+const MX_ROWS = [
+  { id:'mindset', name:'Tankesätt & mål', type:'qual', src:'Djupintervjuer', tag:'tag-interview', roles:['all','designer','pm','cx','leadership'],
+    cells:{ sparbehov:{quote:'Sparar till pension, bostad, barnets framtid. Osäker på rätt form.',detail:[{l:'Primärt mål',v:'Pension 34%, Bostad 28%'},{l:'Känsla',v:'Ambivalent — vill men vet inte hur'},{l:'Intervjuer',v:'80 djupintervjuer'}]}, awareness:{quote:'"Tröttnade på höga avgifter hos banken."',detail:[{l:'Trigger',v:'Hög avgift / vänners tips'},{l:'Kanal',v:'Rika Tillsammans-bloggen'},{l:'Tid till beslut',v:'Median 8 dagar'}]}, onboarding:{quote:'"Snabbare än jag trodde. BankID var smidigt."',detail:[{l:'Vanligaste friction',v:'Förvirring kring risknivå'},{l:'Tid',v:'Median 8 min'},{l:'Rekommenderar',v:'82%'}]}, aktivering:{quote:'"Satte igång autogiro direkt — nu händer det av sig självt."',detail:[]}, engagemang:{quote:'"Loggar in en gång i månaden, vill inte hålla på mer."',detail:[]}, churn:{quote:'"Inte missnöjd med Lysa — behövde bara pengarna."',detail:[{l:'Känsla vid exit',v:'Neutral, inte bitter'},{l:'Skulle återvända',v:'42%'}]} }
+  },
+  { id:'nps', name:'NPS', type:'quant', src:'Kvartalsvisa enkäter', tag:'tag-nps', roles:['all','pm','leadership'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'68',lbl:'NPS post-onboarding',trend:{d:'up',v:'+4 vs Q1'}}, aktivering:{val:'64',lbl:'NPS vid first deposit',trend:{d:'up',v:'+2'}}, engagemang:{val:'SEG_NPS',lbl:'Löpande NPS',trend:{d:'up',v:'+6 YoY'}}, churn:{val:'22',lbl:'Exit NPS',trend:{d:'down',v:'−40 vs aktiv'}} }
+  },
+  { id:'csat', name:'CSAT', type:'quant', src:'Löpande enkäter', tag:'tag-csat', roles:['all','cx','pm','leadership'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'4.2',lbl:'Onboarding ease /5',trend:{d:'up',v:'+0.2'}}, aktivering:{val:'4.1',lbl:'First experience /5',trend:{d:'flat',v:'stabil'}}, engagemang:{val:'SEG_CSAT',lbl:'Löpande CSAT /5',trend:{d:'up',v:'+0.1'}}, churn:{val:'3.2',lbl:'Exit CSAT /5',trend:{d:'down',v:'−0.9'}} }
+  },
+  { id:'onboarding', name:'Onboarding metrics', type:'quant', src:'Onboarding-enkäter', tag:'tag-survey', roles:['all','designer','pm','cx'],
+    cells:{ sparbehov:{empty:true}, awareness:{val:'8',lbl:'Min. median sign-up tid',trend:{d:'flat',v:'mål: 7 min'}}, onboarding:{val:'SEG_OB',lbl:'Ease score /5',trend:{d:'up',v:'+0.1'}}, aktivering:{val:'82%',lbl:'Rekommenderar onboardingen',trend:{d:'up',v:'+3%'}}, engagemang:{empty:true}, churn:{empty:true} }
+  },
+  { id:'retention', name:'Retention & churn', type:'quant', src:'Retention snapshots', tag:'tag-csat', roles:['all','pm','leadership'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'92%',lbl:'Dag-30 retention',trend:{d:'up',v:'+1%'}}, aktivering:{val:'88%',lbl:'Dag-90 retention',trend:{d:'flat',v:'stabil'}}, engagemang:{val:'SEG_RET',lbl:'12-mån retention',trend:{d:'up',v:'+2%'}}, churn:{val:'SEG_CHURN',lbl:'Churn rate',trend:{d:'down',v:'−2% YoY'}} }
+  },
+  { id:'sessions', name:'Appsessioner', type:'behavioral', src:'App usage data', tag:'tag-usage', roles:['all','designer','pm'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'3.1',lbl:'Sessioner vecka 1',trend:{d:'flat',v:''}}, aktivering:{val:'11',lbl:'Sessioner månad 1',trend:{d:'up',v:'↑ hög nyfikenhet'}}, engagemang:{val:'SEG_SESS',lbl:'Sessioner/månad (median)',trend:{d:'flat',v:'iOS 62%'}}, churn:{val:'1.8',lbl:'Sessioner/mån 60 dgr pre-churn',trend:{d:'down',v:'−78%'}} }
+  },
+  { id:'deposit', name:'Insättningsbeteende', type:'behavioral', src:'App usage + adoption', tag:'tag-usage', roles:['all','pm','designer'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'68%',lbl:'Insättning dag 1–7',trend:{d:'flat',v:''}}, aktivering:{val:'SEG_DEP',lbl:'Autogiro uppsatt',trend:{d:'up',v:'+5% YoY'}}, engagemang:{val:'84%',lbl:'Aktiva insättningar',trend:{d:'up',v:'+3%'}}, churn:{val:'38%',lbl:'Insättning 60 dgr pre-churn',trend:{d:'down',v:'−46%'}} }
+  },
+  { id:'appstore', name:'App Store betyg', type:'quant', src:'App Store & Google Play', tag:'tag-appstore', roles:['all','designer','pm','leadership'],
+    cells:{ sparbehov:{empty:true}, awareness:{val:'4.3',lbl:'Snittbetyg (600 reviews)',trend:{d:'up',v:'+0.2 vs 2024'}}, onboarding:{val:'4.5',lbl:'Betyg: onboarding-kommentarer',trend:{d:'up',v:''}}, aktivering:{empty:true}, engagemang:{val:'SEG_APP',lbl:'Löpande betyg',trend:{d:'flat',v:'iOS 4.4 / Android 4.2'}}, churn:{val:'3.1',lbl:'Betyg från churnade kunder',trend:{d:'down',v:''}} }
+  },
+  { id:'support', name:'Support & ärenden', type:'quant', src:'Supporttickets + CSAT', tag:'tag-csat', roles:['all','cx','leadership'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'12%',lbl:'Kunder med ärende i onboarding',trend:{d:'down',v:'−3% YoY'}}, aktivering:{val:'8%',lbl:'Ärenden inom 30 dgr',trend:{d:'down',v:''}}, engagemang:{val:'SEG_SUP',lbl:'Support CSAT /5',trend:{d:'flat',v:'Median lösn.tid: 8h'}}, churn:{val:'18%',lbl:'Churnkunder stötte på support',trend:{d:'up',v:'+5%'}} }
+  },
+  { id:'qualimprove', name:'Förbättringsinsikter', type:'qual', src:'Intervjuer + churn-enkäter', tag:'tag-interview', roles:['all','designer','pm','cx'],
+    cells:{ sparbehov:{empty:true}, awareness:{quote:'Svårt att jämföra sparformer utan att ringa banken.',detail:[]}, onboarding:{quote:'Förvirring kring risknivåvalet — vill förstå konsekvenserna.',detail:[]}, aktivering:{quote:'"Önskar bekräftelse att allt är rätt inställt."',detail:[]}, engagemang:{quote:'Vill ha push-notiser och bättre portföljinsikter.',detail:[]}, churn:{quote:'"Ville ha en person att prata med. Hittade ingen enkel väg dit."',detail:[]} }
+  },
+  { id:'adoption', name:'Funktionsadoption', type:'behavioral', src:'Adoption metrics', tag:'tag-usage', roles:['all','designer','pm'],
+    cells:{ sparbehov:{empty:true}, awareness:{empty:true}, onboarding:{val:'2.1',lbl:'Adopterade funktioner dag 1',trend:{d:'flat',v:'av 10 möjliga'}}, aktivering:{val:'3.8',lbl:'Funktioner månad 1',trend:{d:'up',v:''}}, engagemang:{val:'5.2',lbl:'Funktioner (median aktiv kund)',trend:{d:'up',v:'+0.4 YoY'}}, churn:{val:'2.9',lbl:'Funktioner pre-churn',trend:{d:'down',v:'−2.3 vs aktiv'}} }
+  },
+];
+
+const PHASE_KEYS = ['sparbehov','awareness','onboarding','aktivering','engagemang','churn'];
+
+/* ─────────────────────────────────────────────
+   STATE
+───────────────────────────────────────────── */
+let currentSeg   = 'alla';
+let currentRole  = 'all';
+let ecActivePh   = null;
+let mxActiveCol  = null;
+let ecChart      = null;
+let motDots      = [];
+
+/* ─────────────────────────────────────────────
+   HELPERS
+───────────────────────────────────────────── */
+function emotionColor(v) {
+  if (v >= 60) return '#1D9E75';
+  if (v >= 45) return '#BA7517';
+  return '#A32D2D';
+}
+
+function resolveVal(raw) {
+  if (!raw) return null;
+  const s = SEGS[currentSeg];
+  const map = {
+    SEG_NPS:   s.nps,
+    SEG_CSAT:  s.csat,
+    SEG_OB:    s.ob_ease ?? '–',
+    SEG_RET:   s.retention,
+    SEG_CHURN: s.churn,
+    SEG_SESS:  s.sessions,
+    SEG_DEP:   s.deposit,
+    SEG_APP:   s.apprating,
+    SEG_SUP:   s.support_csat,
+  };
+  return map[raw] !== undefined ? String(map[raw]) : raw;
+}
+
+/* ─────────────────────────────────────────────
+   EMOTION CURVE
+───────────────────────────────────────────── */
+function buildEcChart() {
+  const seg   = SEGS[currentSeg];
+  const curve = seg.curve;
+  const ctx   = document.getElementById('ecCanvas').getContext('2d');
+  if (ecChart) ecChart.destroy();
+
+  const ptColors = curve.map(emotionColor);
+
+  ecChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: PHASE_NAMES,
+      datasets: [{
+        data: curve,
+        borderWidth: 2,
+        pointBackgroundColor: ptColors,
+        pointRadius: 7,
+        pointHoverRadius: 10,
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2,
+        fill: false,
+        tension: 0.42,
+        segment: {
+          borderColor: c => emotionColor((curve[c.p0DataIndex] + curve[c.p1DataIndex]) / 2),
+        }
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 450, easing: 'easeInOutQuart' },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          enabled: false,
+          external: (ctx2) => {
+            const tt = document.getElementById('ecTooltip');
+            if (ctx2.tooltip.opacity === 0) { tt.classList.remove('vis'); return; }
+            const idx = ctx2.tooltip.dataPoints?.[0]?.dataIndex ?? 0;
+            const v   = curve[idx];
+            const d   = PHASE_CARDS[idx];
+            tt.innerHTML = `<strong>${PHASE_NAMES[idx]}</strong><span>Sentiment: ${v}/100 · ${d.emotion}</span>`;
+            const cw = document.getElementById('ecChartArea').offsetWidth;
+            let x = ctx2.tooltip.caretX;
+            if (x + 190 > cw) x = x - 185;
+            tt.style.left = (x + 10) + 'px';
+            tt.style.top  = (ctx2.tooltip.caretY - 12) + 'px';
+            tt.classList.add('vis');
+          }
+        }
+      },
+      scales: {
+        y: {
+          min: 0, max: 100,
+          ticks: {
+            stepSize: 25,
+            color: '#9E9E97',
+            font: { size: 10, family: "'DM Mono', monospace" },
+            callback: v => v === 0 ? 'Negativ' : v === 50 ? 'Neutral' : v === 100 ? 'Positiv' : ''
+          },
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          border: { display: false }
+        },
+        x: {
+          ticks: { display: false },
+          grid: { display: false },
+          border: { display: false }
+        }
+      },
+      onClick: (evt, els) => { if (els.length) focusEcPhase(els[0].index); }
+    }
+  });
+
+  setTimeout(placeMoTDots, 100);
+}
+
+function placeMoTDots() {
+  motDots.forEach(d => d.remove());
+  motDots = [];
+  if (!ecChart?.scales) return;
+  const area = document.getElementById('ecChartArea');
+  const curve = SEGS[currentSeg].curve;
+
+  PHASE_CARDS.forEach((ph, i) => {
+    const x = ecChart.scales.x.getPixelForValue(i);
+    const y = ecChart.scales.y.getPixelForValue(curve[i]);
+    const dot = document.createElement('div');
+    dot.className = 'ec-mot-dot';
+    dot.style.left = x + 'px';
+    dot.style.top  = y + 'px';
+    const tt = document.getElementById('ecTooltip');
+    dot.addEventListener('mouseenter', () => {
+      tt.innerHTML = `<strong>${ph.mot}</strong><span>${ph.quote}</span>`;
+      tt.style.left = (x + 14) + 'px';
+      tt.style.top  = (y - 44) + 'px';
+      tt.classList.add('vis');
+    });
+    dot.addEventListener('mouseleave', () => tt.classList.remove('vis'));
+    dot.addEventListener('click', () => focusEcPhase(i));
+    area.appendChild(dot);
+    motDots.push(dot);
+  });
+}
+
+function renderEcCards() {
+  const row = document.getElementById('ecCardsRow');
+  row.innerHTML = '';
+  PHASE_CARDS.forEach((ph, i) => {
+    const seg = SEGS[currentSeg];
+    const card = document.createElement('div');
+    card.className = 'ec-card' + (ecActivePh === i ? ' focused-card' : '');
+    card.onclick = () => focusEcPhase(i);
+    card.innerHTML = `
+      <div class="ec-emotion-label">
+        <span class="emotion-pip" style="background:${ph.color}"></span>
+        ${ph.emotion}
+      </div>
+      <div class="ec-quote">${ph.quote}</div>
+      <div>
+        ${ph.metrics.map(m => `<div class="ec-m-row"><span>${m.l}</span><span class="ec-m-val">${m.v}</span></div>`).join('')}
+      </div>
+      <div class="ec-mot-label"><i class="ti ti-flag" style="font-size:9px;margin-right:3px"></i>${ph.mot}</div>
+    `;
+    row.appendChild(card);
+  });
+}
+
+function focusEcPhase(idx) {
+  ecActivePh = (ecActivePh === idx) ? null : idx;
+  renderEcCards();
+  document.querySelectorAll('.ec-phase-tab').forEach((el, i) => {
+    el.classList.toggle('focused', i === ecActivePh);
+  });
+  if (ecActivePh !== null) focusMxCol(ecActivePh);
+}
+
+function setEcSeg(seg, btn) {
+  currentSeg = seg;
+  document.querySelectorAll('#ecSegStrip .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('globalSeg').value = seg;
+  buildEcChart();
+  renderEcCards();
+  renderMxBody();
+}
+
+/* ─────────────────────────────────────────────
+   MATRIX
+───────────────────────────────────────────── */
+function renderMxBody() {
+  const body = document.getElementById('mxBody');
+  body.innerHTML = '';
+
+  const groups = [
+    { label: 'Kvalitativ', rows: ['mindset','qualimprove'] },
+    { label: 'Kvantitativ', rows: ['nps','csat','onboarding','retention','appstore','support'] },
+    { label: 'Beteende', rows: ['sessions','deposit','adoption'] },
+  ];
+
+  groups.forEach(grp => {
+    const grpEl = document.createElement('div');
+    grpEl.className = 'mx-row-group';
+
+    const div = document.createElement('div');
+    div.className = 'mx-divider';
+    div.innerHTML = `<div class="mx-div-label">${grp.label}</div><div class="mx-div-line"></div>`;
+    grpEl.appendChild(div);
+
+    grp.rows.forEach(rowId => {
+      const row = MX_ROWS.find(r => r.id === rowId);
+      if (!row) return;
+      const rowEl = document.createElement('div');
+      rowEl.className = 'mx-row' + (currentRole !== 'all' && !row.roles.includes(currentRole) ? ' hidden' : '');
+
+      const pipClass = row.type === 'quant' ? 'pip-quant' : row.type === 'qual' ? 'pip-qual' : 'pip-behavioral';
+      let html = `<div class="mx-row-label">
+        <div class="mx-label-name">${row.name}</div>
+        <div class="mx-label-src"><span class="type-pip ${pipClass}"></span>${row.src}</div>
+      </div>`;
+
+      PHASE_KEYS.forEach((key, ci) => {
+        const cell = row.cells[key];
+        const colFocused = mxActiveCol === ci;
+        if (!cell || cell.empty) {
+          html += `<div class="mx-cell empty${colFocused ? ' col-focused' : ''}"></div>`;
+          return;
+        }
+        const val = resolveVal(cell.val);
+        let inner = '';
+        if (val) {
+          const tClass = cell.trend?.d === 'up' ? 'tr-up' : cell.trend?.d === 'down' ? 'tr-down' : 'tr-flat';
+          const tArrow = cell.trend?.d === 'up' ? '↑' : cell.trend?.d === 'down' ? '↓' : '→';
+          inner += `<div><div class="mx-val">${val}</div><div class="mx-lbl">${cell.lbl}</div></div>`;
+          if (cell.trend?.v) inner += `<div class="mx-trend ${tClass}">${tArrow} ${cell.trend.v}</div>`;
+        } else if (cell.quote) {
+          inner += `<div class="ec-quote" style="margin:0">${cell.quote}</div>`;
+        }
+        inner += `<span class="mx-tag ${row.tag}">${row.src.split(' ')[0]}</span>`;
+
+        const hasDetail = (cell.detail && cell.detail.length > 0) || cell.quote;
+        html += `<div class="mx-cell${colFocused ? ' col-focused' : ''}" 
+          ${hasDetail ? `onclick="openOverlay('${row.name}','${PHASE_NAMES[ci]}',${ci},${JSON.stringify(cell.detail||[]).replace(/'/g,"&#39;")},${JSON.stringify(cell.quote||'').replace(/'/g,"&#39;")})"` : ''}>
+          ${inner}
+        </div>`;
+      });
+
+      rowEl.innerHTML = html;
+      grpEl.appendChild(rowEl);
+    });
+
+    body.appendChild(grpEl);
+  });
+
+  highlightMxCols();
+}
+
+function focusMxCol(idx) {
+  mxActiveCol = (mxActiveCol === idx) ? null : idx;
+  renderMxBody();
+  document.querySelectorAll('.mx-ph').forEach((el, i) => {
+    el.classList.toggle('active-col', i === mxActiveCol);
+  });
+}
+
+function highlightMxCols() {
+  if (mxActiveCol === null) return;
+  document.querySelectorAll('.mx-cell').forEach((cell, i) => {
+    const col = i % 6;
+  });
+}
+
+function setRole(role, btn) {
+  currentRole = role;
+  document.querySelectorAll('.role-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMxBody();
+}
+
+function setGlobalSeg(seg) {
+  currentSeg = seg;
+  document.querySelectorAll('#ecSegStrip .seg-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase().replace(' ','') === seg ||
+      (seg === 'alla' && b.textContent.trim() === 'Alla') ||
+      (seg === 'hallbar' && b.textContent.trim() === 'Hållbar') ||
+      (seg === 'ny' && b.textContent.trim() === 'Ny kund') ||
+      (seg === 'lojal' && b.textContent.trim() === 'Lojal 2+ år') ||
+      (seg === 'risk' && b.textContent.trim() === 'Churn-risk')
+    );
+  });
+  buildEcChart();
+  renderEcCards();
+  renderMxBody();
+}
+
+/* ─────────────────────────────────────────────
+   OVERLAY
+───────────────────────────────────────────── */
+function openOverlay(title, phase, phaseIdx, details, quote) {
+  document.getElementById('ovTitle').textContent = title;
+  document.getElementById('ovPhase').textContent = `Fas ${phaseIdx+1} — ${phase}`;
+  document.getElementById('ovStats').innerHTML = (details||[]).map(d =>
+    `<div class="ov-stat"><span class="ov-stat-lbl">${d.l}</span><span class="ov-stat-val">${d.v}</span></div>`
+  ).join('');
+  document.getElementById('ovQuotes').innerHTML = quote
+    ? `<div class="ov-quote">${quote}</div>` : '';
+  document.getElementById('overlayBg').classList.add('open');
+}
+function closeOverlay() {
+  document.getElementById('overlayBg').classList.remove('open');
+}
+
+/* ─────────────────────────────────────────────
+   NAV SCROLL SPY
+───────────────────────────────────────────── */
+const navPills = document.querySelectorAll('.nav-pill');
+const sections = ['emotion','matrix'].map(id => document.getElementById(id));
+window.addEventListener('scroll', () => {
+  let active = 0;
+  sections.forEach((s, i) => {
+    if (s && s.getBoundingClientRect().top < 120) active = i;
+  });
+  navPills.forEach((p, i) => p.classList.toggle('active', i === active));
+}, { passive: true });
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+window.addEventListener('load', () => {
+  buildEcChart();
+  renderEcCards();
+  renderMxBody();
+});
+</script>
+</body>
+</html>
